@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pricing Tool - Accountancy Accelerator</title>
+<meta name="description" content="Price an accountancy client live on a sales call: bookkeeping, VAT, payroll, accounts, management accounts, catch-up and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--card:#F5F5F7;--ink:#111111;--muted:#555555;--slate:#6E6E73;--line:#E2E2E2;--gold:#F26B1D;--gold-soft:#C2410C;--tint:#FFF8F3;--radius:18px;--container:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.18em;text-decoration:none;color:inherit}
+.navtag{font-size:13px;color:var(--slate);text-align:right}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(20px,3vw,32px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px}
+h1{font-size:clamp(36px,5.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.gold-t{color:var(--gold-soft)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:720px;margin-top:16px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;padding-bottom:80px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,26px);margin-bottom:16px}
+.panel.plain{background:var(--paper)}
+.sec{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sec .side{letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink);font-size:14px}
+.grid{display:grid;gap:12px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>label,.flabel{font-size:12px;font-weight:600;color:var(--slate);display:flex;justify-content:space-between;gap:8px}
+.val{color:var(--ink);font-weight:700}
+input[type=text],input[type=number],input[type=date],select{font:inherit;font-size:15px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.check{display:flex;align-items:center;gap:9px;font-size:15px;cursor:pointer;user-select:none}
+.check input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tick{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--paper);cursor:pointer;font-size:15px;font-weight:500;transition:border-color .2s,background .2s;user-select:none}
+.tick input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.tick.on{border-color:var(--gold);background:var(--tint)}
+.sub{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h{font-size:14px;font-weight:700;margin-bottom:10px}
+.hint{font-size:13px;color:var(--slate);margin-top:8px}
+.link{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--gold-soft);cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.x{font:inherit;background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:44px;cursor:pointer;color:var(--slate);flex:none}
+.x:hover{border-color:var(--gold);color:var(--gold-soft)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row .grow{flex:1;min-width:0}
+.warnbox{border:1px solid var(--gold);background:var(--tint);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.warnbox .lbl{font-size:14px;color:var(--gold-soft);font-weight:600}
+.warnbox .ctl{display:flex;align-items:center;gap:10px}
+.warnbox input{width:120px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.person .top{display:flex;gap:8px;align-items:center}
+.badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;flex:none}
+.fee-tag{font-weight:700;color:var(--gold-soft);margin-left:4px}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--gold-soft);border-color:var(--gold-soft);color:#fff}
+.btn.done{background:var(--gold);border-color:var(--gold);color:#fff}
+details.settings summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings summary::after{content:"+";font-size:20px;font-weight:400;letter-spacing:0}
+details.settings[open] summary::after{content:"\2212"}
+details.settings .body{margin-top:14px}
+
+/* quote */
+.quote{position:sticky;top:76px}
+.q-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px}
+.q-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.q-co{font-size:14px;color:rgba(255,255,255,.65);margin-top:4px;min-height:20px}
+.q-big{font-size:clamp(40px,4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:14px}
+.q-big .u{font-size:15px;font-weight:500;color:rgba(255,255,255,.65);letter-spacing:0;margin-left:6px}
+.q-mgmt{margin-top:8px;font-size:18px;font-weight:700}
+.q-mgmt .u{font-size:13px;font-weight:500;color:rgba(255,255,255,.65);margin-left:4px}
+.q-empty{font-size:16px;color:rgba(255,255,255,.7);margin-top:14px}
+.q-desc{font-size:13px;color:rgba(255,255,255,.7);margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+.q-desc li{list-style:none;padding:3px 0 3px 16px;position:relative}
+.q-desc li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.q-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:12px}
+.q-list h4{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px}
+.q-item{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.q-item:first-of-type{border-top:0}
+.q-item .n{color:var(--ink)}
+.q-item .d{display:block;font-size:12px;color:var(--slate)}
+.q-item .f{font-weight:700;white-space:nowrap;text-align:right}
+.q-item.total{font-weight:700;border-top:1px solid var(--ink)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-note{font-size:12px;color:var(--slate);margin-top:10px}
+
+.mbar{display:none}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--slate);font-size:13px}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .quote{position:static}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:12px}
+  .mbar .m-l{font-size:12px;color:rgba(255,255,255,.65)}
+  .mbar .m-v{font-size:20px;font-weight:700}
+  .mbar a{color:#fff;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;text-decoration:none}
+  footer{padding-bottom:100px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .ticks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c3,.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navtag{display:none}
+}
+@media (max-width:460px){
+  .c2,.c3,.c4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="/">ACCOUNTANCY ACCELERATOR</a><span class="navtag">Pricing · Pricing tool</span></div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Pricing · Live on the call</p>
+<h1>Price the client.<br><span class="gold-t">While they're on the call.</span></h1>
+<p class="lead">Tick the services, set the details, and the monthly fee works itself out as you go. Every figure is + VAT.</p>
+</div></header>
+
+<main class="wrap layout">
+<div id="form">
+
+  <section class="panel">
+    <p class="sec">Company</p>
+    <div class="grid c3">
+      <div class="field"><label for="coName">Company name</label><input type="text" id="coName" placeholder="Riverside Joinery Ltd" autocomplete="off"></div>
+      <div class="field"><label for="industry">Industry</label><select id="industry"><option value="">-</option></select></div>
+      <div class="field"><label for="yearEnd">Year end</label><input type="date" id="yearEnd"></div>
+    </div>
+    <div class="field" id="turnoverWrap" style="margin-top:16px">
+      <label for="turnover">Turnover <span class="val" id="turnoverVal"></span></label>
+      <input type="range" id="turnover" min="0" value="1">
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="sec">Services</p>
+    <div class="ticks" id="ticks"></div>
+
+    <div class="sub" id="bkPanel">
+      <p class="sub-h" id="bkHead">Bookkeeping details</p>
+      <div id="bkStandard">
+        <div class="grid c3">
+          <div class="field"><label for="txns">Monthly transactions</label><select id="txns"></select></div>
+          <div class="field" id="bkFreqWrap"><label for="bkFreq">Frequency</label><select id="bkFreq"><option value="monthly">Monthly</option><option value="weekly">Weekly</option></select></div>
+          <label class="check" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="swToggle"> Extra software</label>
+        </div>
+        <div class="grid c2" id="swList" style="margin-top:12px" hidden></div>
+      </div>
+      <div id="bkAirbnb" hidden>
+        <div class="grid c2">
+          <div class="field"><label for="abProps">Number of properties <span class="val" id="abPropsVal">0</span></label><input type="range" id="abProps" min="0" max="100" value="0"></div>
+          <div class="field"><label for="abSw">Type of software used</label><select id="abSw"><option value="">-</option></select></div>
+        </div>
+      </div>
+      <div id="bkProperty" hidden>
+        <div id="propRows"></div>
+        <button class="link" id="addProp" type="button">+ Add other property investment</button>
+      </div>
+    </div>
+
+    <div class="sub" id="vatPanel" hidden>
+      <p class="sub-h">VAT returns</p>
+      <div class="grid c4">
+        <div class="field"><label for="vatFreq">Frequency</label><select id="vatFreq"><option value="monthly">Monthly</option><option value="quarterly" selected>Quarterly</option><option value="annually">Annually</option></select></div>
+        <div class="field"><label for="vatScheme">Scheme</label><select id="vatScheme"><option value="standard">Standard</option><option value="flatrate">Flat Rate</option></select></div>
+        <div class="field"><label for="vatOverseas">Overseas sales</label><select id="vatOverseas"><option value="no">No</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="vatPE">Partial exempt</label><select id="vatPE"><option value="no">No</option><option value="yes">Yes</option></select></div>
+      </div>
+    </div>
+
+    <div class="sub" id="payPanel" hidden>
+      <p class="sub-h">Payroll</p>
+      <div class="grid c4">
+        <div class="field"><label for="payTotal">Total staff <span class="val" id="payTotalVal">1</span></label><input type="range" id="payTotal" min="0" max="50" value="1"></div>
+        <div class="field"><label for="paySal">Salaried <span class="val" id="paySalVal">1 / hourly 0</span></label><input type="range" id="paySal" min="0" max="1" value="1"></div>
+        <div class="field"><label for="payFreq">Frequency</label><select id="payFreq"></select></div>
+        <label class="check" style="align-self:end;padding-bottom:12px"><input type="checkbox" id="adjToggle"> Pay adjustments</label>
+      </div>
+      <div class="grid c2" id="adjList" style="margin-top:12px" hidden></div>
+    </div>
+
+    <div class="sub" id="mgmtPanel" hidden>
+      <p class="sub-h">Management accounts</p>
+      <div class="grid c2" style="max-width:480px">
+        <div class="field"><label for="mgmtTier">Tier</label><select id="mgmtTier"><option value="essential">Essential</option><option value="advisor">Advisor</option></select></div>
+        <div class="field"><label for="mgmtFreq">Frequency</label><select id="mgmtFreq"><option value="quarterly">Quarterly</option><option value="monthly">Monthly</option></select></div>
+      </div>
+    </div>
+
+    <div class="sub" id="cisPanel" hidden>
+      <p class="sub-h">CIS</p>
+      <div style="display:flex;gap:22px;flex-wrap:wrap">
+        <label class="check"><input type="checkbox" id="cisSub" checked> Subcontractor</label>
+        <label class="check"><input type="checkbox" id="cisCon"> Contractor</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="sec">Catch-up fees</p>
+    <div id="catchupBox"></div>
+    <div id="extraRows"></div>
+    <button class="link" id="addExtra" type="button">+ Add custom catch-up line</button>
+    <p class="hint" id="catchupHint"></p>
+  </section>
+
+  <section class="panel">
+    <p class="sec">Accounts due for filing <label class="check side"><input type="checkbox" id="overdue"> Yes</label></p>
+    <div id="overdueBox"></div>
+    <p class="hint">Tick if a prior year's accounts are due but not yet filed.</p>
+  </section>
+
+  <section class="panel">
+    <p class="sec">Directors &amp; shareholders</p>
+    <div id="people"></div>
+    <button class="btn" id="addPerson" type="button">+ Add director/shareholder</button>
+  </section>
+
+  <section class="panel">
+    <p class="sec">Deposit <label class="check side"><input type="checkbox" id="depOn" checked> Deposit required</label></p>
+    <div id="depBox"></div>
+  </section>
+
+  <section class="panel plain">
+    <details class="settings">
+      <summary>Pricing settings</summary>
+      <div class="body">
+        <p class="hint" style="margin:0 0 14px">Scale the prices to suit your firm. 100% is the default.</p>
+        <div class="grid c3" id="settingsGrid"></div>
+        <button class="link" id="resetSettings" type="button" style="margin-top:12px">Reset settings to default</button>
+      </div>
+    </details>
+  </section>
+
+  <button class="btn" id="resetAll" type="button">Start a new quote</button>
+</div>
+
+<aside class="quote" id="quote" aria-live="polite">
+  <div class="q-card">
+    <div class="q-k">Your monthly fee</div>
+    <div class="q-co" id="qCo"></div>
+    <div id="qMain"></div>
+  </div>
+  <div id="qLists"></div>
+  <div class="q-actions">
+    <button class="btn dark" id="copyQuote" type="button">Copy quote</button>
+  </div>
+  <p class="q-note">All fees + VAT, apart from the Companies House fee.</p>
+</aside>
+</main>
+
+<div class="mbar" id="mbar"><div><div class="m-l">Monthly fee</div><div class="m-v" id="mbarVal">-</div></div><a href="#quote">See quote</a></div>
+
+<footer><div class="wrap">Accountancy Accelerator · Pricing tool</div></footer>
+
+<script>
+/* Pricing engine: transpiled unchanged from the live tool src/lib/pricing (commit f06ffbc, 07/10/2026). */
+const TXNS_BANDS = {
+    lt75: { addon: 0, label: "<75 txns/mo" },
+    "76-150": { addon: 30, label: "76-150 txns/mo" },
+    "151-300": { addon: 60, label: "151-300 txns/mo" },
+    "301-500": { addon: 100, label: "301-500 txns/mo" },
+    gt500: { addon: 150, label: "500+ txns/mo" },
+};
+const PAYROLL_FREQ_LABELS = [
+    "Weekly",
+    "Biweekly",
+    "Four-weekly",
+    "Monthly",
+];
+const TURNOVER_BANDS = [
+    { label: "<£50k", value: 25000 },
+    { label: "£50k–100k", value: 75000 },
+    { label: "£100k–150k", value: 125000 },
+    { label: "£150k–200k", value: 175000 },
+    { label: "£200k–250k", value: 225000 },
+    { label: "£250k–300k", value: 275000 },
+    { label: "£300k–400k", value: 350000 },
+    { label: "£400k–500k", value: 450000 },
+    { label: "£500k–600k", value: 550000 },
+    { label: "£600k–700k", value: 650000 },
+    { label: "£700k–800k", value: 750000 },
+    { label: "£800k–900k", value: 850000 },
+    { label: "£900k–1m", value: 950000 },
+    { label: "£1m–1.5m", value: 1250000 },
+    { label: "£1.5m–2m", value: 1750000 },
+    { label: "£2m–2.5m", value: 2250000 },
+    { label: "£2.5m–3m", value: 2750000 },
+    { label: "£3m–4m", value: 3500000 },
+    { label: "£4m–5m", value: 4500000 },
+    { label: "£5m+", value: 6000000 },
+];
+const ST_TURNOVER_BANDS = [
+    { label: "<£20k", value: 10000 },
+    { label: "£20k–£50k", value: 35000 },
+    { label: "£50k–£100k", value: 75000 },
+    { label: ">£100k", value: 150000 },
+];
+const ACCOUNTS_ANCHORS = [
+    [100000, 80],
+    [300000, 150],
+    [1000000, 280],
+    [5000000, 450],
+];
+const ACCOUNTS_BELOW_FLAT = 67;
+const ACCOUNTS_ONLY_ANCHORS = [
+    [25000, 800 / 12],
+    [350000, 2500 / 12],
+    [950000, 4500 / 12],
+];
+const ACCOUNTS_ONLY_BELOW_FLAT = 800 / 12;
+const SA_BASE = 295;
+const SA_SOLE_TRADER = 100;
+const SA_PROPERTY_PER = 60;
+const SA_INVESTMENTS = 80;
+const FLOOR_STANDARD = 180;
+const FLOOR_VAT_REGISTERED = 240;
+const FLOOR_SOLE_TRADER = 150;
+const CATCHUP_FREE_MONTHS = 6;
+const BOOKKEEPING_BASE = 80;
+const BOOKKEEPING_WEEKLY_MULT = 1.5;
+const AIRBNB_NO_PROPERTIES_FEE = 50;
+const AIRBNB_FIRST_PROPERTY_FEE = 190;
+const AIRBNB_PER_ADDITIONAL_PROPERTY_FEE = 40;
+const PROPERTY_ACCOUNTS_BASE_FEE = 800 / 12;
+const PROPERTY_ACCOUNTS_STEP_FEE = 400 / 12;
+const PROPERTY_ACCOUNTS_BAND_SIZE = 2;
+const SOFTWARE_UPLIFT_1 = 0.1;
+const SOFTWARE_UPLIFT_2_3 = 0.15;
+const SOFTWARE_UPLIFT_4_6 = 0.2;
+const PAYROLL_BASE = 20;
+const PAYROLL_HOURLY_MULT = 1.5;
+const PAYROLL_REDUCTION_MULT = 0.5;
+const VAT_SURCHARGE_PCT = 0.25;
+const VAT_RATE = 0.2;
+const withVat = (net) => Math.round(net * (1 + VAT_RATE) * 100) / 100;
+const MGMT_MONTHLY_MULT = 2;
+const OVERDUE_ACCOUNTS_DISCOUNT_PCT = 0.4;
+const OVERDUE_ACCOUNTS_MIN_FEE = 800;
+const REVENUE_UPLIFT_START = 500000;
+const REVENUE_UPLIFT_MID = 1000000;
+const REVENUE_UPLIFT_MID_PCT = 0.1;
+const REVENUE_UPLIFT_CAP_AT = 3000000;
+const REVENUE_UPLIFT_CAP_PCT = 0.25;
+const CIS_RATE_PER_100K = 10;
+const CIS_TURNOVER_UNIT = 100000;
+const VIRTUAL_OFFICE_FEE = 10;
+const SETUP_FEE = 100;
+const COMPANIES_HOUSE_RECHARGE = 100;
+const MANAGERS = ["Rian", "Matt", "Ciaran", "Jack"];
+const MANAGER_INFO = {
+    Rian: { email: "rian.pyle@clearcrest.co.uk", phone: "+44 7596 086689", photo: "/team/rian.webp" },
+    Matt: { email: "matt.antcliff@clearcrest.co.uk", phone: "+44 7777 171037", photo: "/team/matt.webp" },
+    Ciaran: { email: "ciaran.pyle@clearcrest.co.uk", phone: "+44 7908 832379", photo: "/team/ciaran.webp" },
+    Jack: { email: "jack.whiteside@clearcrest.co.uk", phone: "", photo: "/team/jack.webp" },
+    Josh: { email: "josh.buffin@clearcrest.co.uk", phone: "", photo: "/team/josh.webp" },
+    Patrick: { email: "patrick.booth@clearcrest.co.uk", phone: "", photo: "/team/patrick.webp" },
+};
+const DEFAULT_SETTINGS = {
+    monthlyPct: 100,
+    catchupPct: 25,
+    annualPct: 100,
+    mgmtEssentialPct: 30,
+    mgmtAdvisorPct: 60,
+};
+const INDUSTRIES = [
+    { key: "agency", label: "Agency (marketing, ads etc.)" },
+    { key: "airbnb", label: "Airbnb management" },
+    { key: "coaching", label: "Coaching / Mentorship" },
+    { key: "ecommerce", label: "E-commerce" },
+    { key: "fitness", label: "Fitness centre" },
+    { key: "health", label: "Health and Beauty (Physical store)" },
+    { key: "manufacturing", label: "Manufacturing" },
+    { key: "construction", label: "Trade and Construction" },
+    { key: "property", label: "Property investing" },
+    { key: "retail", label: "Retail (Physical store)" },
+    { key: "professional", label: "Professional services" },
+    { key: "other", label: "Other" },
+    { key: "bespoke", label: "Bespoke quote" },
+];
+const EXTRA_SOFTWARE_OPTIONS = [
+    { key: "paymentProcessors", label: "Payment processors (e.g. Stripe)" },
+    { key: "ecom", label: "E-com (e.g. Shopify, A2X, LinkMyBooks)" },
+    { key: "pos", label: "P.O.S" },
+    { key: "portals", label: "Customer portals" },
+    { key: "propertyMgmt", label: "Property management (e.g. Guesty, Uplisting)" },
+    { key: "other", label: "Other" },
+];
+const PAY_ADJUSTMENT_OPTIONS = [
+    { key: "bonuses", label: "Monthly Bonuses / Commissions" },
+    { key: "overtime", label: "Overtime" },
+    { key: "reimbursed", label: "Reimbursed expenses" },
+    { key: "benefits", label: "Staff benefits" },
+];
+const AIRBNB_SOFTWARE_OPTIONS = [
+    "Guesty",
+    "Uplisting",
+    "Hostaway",
+    "Pricelabs",
+    "Other",
+];
+const PROPERTY_TYPES = [
+    "Rent-to-rent",
+    "Buy-to-let",
+    "BRRR",
+    "Commercial",
+    "Other",
+];
+const INDUSTRY_CASE_STUDIES = {
+    agency: { label: "Marketing & Media", name: "Memphis Medium" },
+    ecommerce: { label: "Retail & Ecommerce", name: "Edit Boutique" },
+    fitness: { label: "Gyms & Fitness", name: "THQ" },
+    health: { label: "Health & Beauty", name: "Butterfly" },
+    manufacturing: { label: "Manufacturing", name: "AL Parkview" },
+    construction: { label: "Trade & Construction", name: "G-Costa" },
+    property: { label: "Property & Investment", name: "Josh Hayes" },
+    airbnb: { label: "Property & Investment", name: "Josh Hayes" },
+    retail: { label: "Retail & Ecommerce", name: "Edit Boutique" },
+    professional: { label: "Professional Services", name: "Jack Edge" },
+    coaching: { label: "Sports & Personal Brands", name: "Ben Lawton / Tom Youngs / Pele" },
+};
+
+
+function r5(n) {
+    return Math.round(n / 5) * 5;
+}
+function interp(t, belowFlat, anchors) {
+    if (t <= anchors[0][0])
+        return belowFlat;
+    const last = anchors[anchors.length - 1];
+    if (t >= last[0])
+        return last[1];
+    for (let i = 0; i < anchors.length - 1; i++) {
+        const a = anchors[i];
+        const b = anchors[i + 1];
+        if (t >= a[0] && t <= b[0])
+            return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]);
+    }
+    return last[1];
+}
+function airbnbBookkeepingFee(properties) {
+    if (properties <= 0)
+        return AIRBNB_NO_PROPERTIES_FEE;
+    return AIRBNB_FIRST_PROPERTY_FEE + (properties - 1) * AIRBNB_PER_ADDITIONAL_PROPERTY_FEE;
+}
+function propertyAccountsFee(totalProperties) {
+    if (totalProperties <= 0)
+        return 0;
+    const bandIndex = Math.floor((totalProperties - 1) / PROPERTY_ACCOUNTS_BAND_SIZE);
+    return PROPERTY_ACCOUNTS_BASE_FEE + bandIndex * PROPERTY_ACCOUNTS_STEP_FEE;
+}
+function standaloneAccountsFee(industry, turnover, propertyRows) {
+    if (industry === "property") {
+        const totalProperties = (propertyRows ?? []).reduce((s, p) => s + p.count, 0);
+        return r5(propertyAccountsFee(totalProperties));
+    }
+    return r5(interp(turnover, ACCOUNTS_ONLY_BELOW_FLAT, ACCOUNTS_ONLY_ANCHORS));
+}
+function propertyMinBookkeepingFee(vatRegistered) {
+    return vatRegistered ? FLOOR_VAT_REGISTERED : FLOOR_STANDARD;
+}
+function hasMonthlyServices(cfg, clientType = "ltd") {
+    const ltdOnly = clientType === "ltd" && Boolean(cfg.accounts || cfg.mgmt || cfg.vo);
+    return Boolean(cfg.bookkeeping || cfg.vat || cfg.payroll || cfg.cis || cfg.mtdIt || ltdOnly);
+}
+function saBakedIntoPackage(cfg, clientType) {
+    return clientType === "sole_trader" && hasMonthlyServices(cfg, clientType);
+}
+function isAccountsOnly(cfg, clientType) {
+    return clientType === "ltd" && Boolean(cfg.accounts) && !cfg.bookkeeping;
+}
+function isAccountsOnlyForOverdueDiscount(cfg, clientType) {
+    return (clientType === "ltd" &&
+        Boolean(cfg.accounts) &&
+        !cfg.bookkeeping &&
+        !cfg.vat &&
+        !cfg.mgmt);
+}
+function softwareUpliftMultiplier(count) {
+    if (count <= 0)
+        return 1;
+    if (count === 1)
+        return 1 + SOFTWARE_UPLIFT_1;
+    if (count <= 3)
+        return 1 + SOFTWARE_UPLIFT_2_3;
+    return 1 + SOFTWARE_UPLIFT_4_6;
+}
+function revenueUpliftMultiplier(turnover) {
+    if (turnover <= REVENUE_UPLIFT_START)
+        return 1;
+    if (turnover <= REVENUE_UPLIFT_MID) {
+        const frac = (turnover - REVENUE_UPLIFT_START) / (REVENUE_UPLIFT_MID - REVENUE_UPLIFT_START);
+        return 1 + REVENUE_UPLIFT_MID_PCT * frac;
+    }
+    const frac2 = Math.min((turnover - REVENUE_UPLIFT_MID) / (REVENUE_UPLIFT_CAP_AT - REVENUE_UPLIFT_MID), 1);
+    return 1 + REVENUE_UPLIFT_MID_PCT + (REVENUE_UPLIFT_CAP_PCT - REVENUE_UPLIFT_MID_PCT) * frac2;
+}
+function overdueAccountsFee(standaloneAccountsMonthlyFee, applyDiscount) {
+    if (standaloneAccountsMonthlyFee <= 0)
+        return 0;
+    const discount = applyDiscount ? OVERDUE_ACCOUNTS_DISCOUNT_PCT : 0;
+    return Math.max(OVERDUE_ACCOUNTS_MIN_FEE, r5(standaloneAccountsMonthlyFee * 12 * (1 - discount)));
+}
+const DEPOSIT_LINE_LABELS = {
+    monthly: "First month's fees",
+    alignment: "Alignment fees",
+    catchup: "50% of catch-up fees",
+};
+function depositLineItems(deposit, monthlyFee, alignmentFee = 0, catchupFee = 0) {
+    if (!deposit.required)
+        return [];
+    const extras = deposit.extra.filter((d) => d.fee > 0);
+    if (deposit.override !== null && deposit.override !== undefined) {
+        return [
+            ...(deposit.override > 0 ? [{ desc: "Deposit (custom amount)", fee: deposit.override }] : []),
+            ...extras,
+        ];
+    }
+    const cfg = deposit.lines ?? {};
+    const auto = (key, fallback) => {
+        const line = cfg[key] ?? {};
+        if (line.on === false)
+            return null;
+        const fee = line.fee ?? fallback;
+        return fee > 0 ? { desc: `Deposit - ${DEPOSIT_LINE_LABELS[key].toLowerCase()}`, fee } : null;
+    };
+    return [
+        ...[
+            auto("monthly", monthlyFee),
+            auto("alignment", alignmentFee),
+            auto("catchup", Math.round(catchupFee * 0.5)),
+        ].filter(Boolean),
+        ...extras,
+    ];
+}
+function depositTotals(items) {
+    const net = items.reduce((s, d) => s + Number(d.fee || 0), 0);
+    const gross = withVat(net);
+    return { net, vat: Math.round((gross - net) * 100) / 100, gross };
+}
+function depositLineName(desc) {
+    const sentence = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const stripped = desc.replace(/^deposit\s*[-\u2013\u2014\u00b7]\s*/i, "").trim();
+    if (stripped && stripped !== desc)
+        return sentence(stripped);
+    const custom = desc.match(/^deposit\s*\((.+)\)$/i);
+    if (custom)
+        return sentence(custom[1]);
+    return desc;
+}
+function depositLineDefault(key, opts) {
+    if (key === "monthly")
+        return opts.monthlyFee;
+    if (key === "alignment")
+        return opts.alignmentFee;
+    return Math.round(opts.catchupFee * 0.5);
+}
+function calcCompanyFees(cfg, ctx = {}) {
+    const clientType = ctx.clientType ?? "ltd";
+    const settings = ctx.settings ?? DEFAULT_SETTINGS;
+    const industry = ctx.industry ?? "";
+    const items = [];
+    let monthly = 0;
+    let onceoff = 0;
+    let onceoffNoVat = 0;
+    const bands = clientType === "sole_trader" ? ST_TURNOVER_BANDS : TURNOVER_BANDS;
+    const turnoverBand = bands[cfg.turnoverBandIndex] ?? bands[0];
+    const turnover = turnoverBand.value;
+    const details = cfg.bookkeepingDetails ?? { txnsBand: "76-150", extraSoftware: [] };
+    const vatRegistered = Boolean(cfg.vat);
+    const doBookkeeping = Boolean(cfg.bookkeeping);
+    const doAccounts = clientType === "ltd" && Boolean(cfg.accounts);
+    const bespoke = industry === "bespoke";
+    const accountsOnly = isAccountsOnly(cfg, clientType);
+    let bookkeepingFee = 0;
+    let bookkeepingWeeklyUplift = 0;
+    if (doBookkeeping && !bespoke) {
+        if (industry === "airbnb") {
+            bookkeepingFee = airbnbBookkeepingFee(details.airbnb?.properties ?? 0);
+        }
+        else if (industry === "property") {
+            bookkeepingFee = propertyMinBookkeepingFee(vatRegistered);
+        }
+        else {
+            const addon = TXNS_BANDS[details.txnsBand].addon;
+            const monthlyBasis = r5((BOOKKEEPING_BASE + addon) * softwareUpliftMultiplier(details.extraSoftware.length));
+            bookkeepingFee = monthlyBasis;
+            if (cfg.bookkeeping?.weekly) {
+                bookkeepingWeeklyUplift = r5(monthlyBasis * (BOOKKEEPING_WEEKLY_MULT - 1));
+            }
+        }
+    }
+    let payrollFee = 0;
+    let hourlyCount = 0;
+    if (cfg.payroll) {
+        const emp = cfg.payroll.totalStaff;
+        hourlyCount = Math.max(0, emp - cfg.payroll.salariedCount);
+        if (!bespoke) {
+            const hourly = hourlyCount > 0 || cfg.payroll.adjustments.length > 0;
+            const addon = Math.min(emp, 5) * 10 + Math.max(emp - 5, 0) * 5;
+            payrollFee = r5((PAYROLL_BASE + addon) * (hourly ? PAYROLL_HOURLY_MULT : 1) * PAYROLL_REDUCTION_MULT);
+        }
+    }
+    let accountsFee = 0;
+    if (doAccounts && !bespoke) {
+        accountsFee =
+            industry === "property"
+                ? r5(propertyAccountsFee((details.propertyRows ?? []).reduce((s, p) => s + p.count, 0)))
+                : accountsOnly
+                    ? r5(interp(turnover, ACCOUNTS_ONLY_BELOW_FLAT, ACCOUNTS_ONLY_ANCHORS))
+                    : r5(interp(turnover, ACCOUNTS_BELOW_FLAT, ACCOUNTS_ANCHORS));
+    }
+    const vatSurcharge = vatRegistered && doBookkeeping && !bespoke && industry !== "property"
+        ? r5(bookkeepingFee * VAT_SURCHARGE_PCT)
+        : 0;
+    if (doAccounts && !bespoke && !accountsOnly) {
+        const floorMin = vatRegistered ? FLOOR_VAT_REGISTERED : FLOOR_STANDARD;
+        const coreSum = bookkeepingFee + payrollFee + accountsFee + vatSurcharge;
+        if (coreSum < floorMin) {
+            accountsFee = r5(accountsFee + (floorMin - coreSum));
+        }
+    }
+    let cisFee = 0;
+    if (cfg.cis && !bespoke && industry !== "property") {
+        const unit = r5(CIS_RATE_PER_100K * (turnover / CIS_TURNOVER_UNIT));
+        cisFee = (cfg.cis.sub ? unit : 0) + (cfg.cis.con ? unit : 0);
+    }
+    const voFee = clientType === "ltd" && cfg.vo && !bespoke ? VIRTUAL_OFFICE_FEE : 0;
+    const revenueMult = doAccounts && doBookkeeping && !bespoke && industry !== "property"
+        ? revenueUpliftMultiplier(turnover)
+        : 1;
+    let mgmtReferenceBase = 0;
+    if (clientType === "ltd" && !bespoke) {
+        let refBookkeepingFee;
+        if (industry === "airbnb") {
+            refBookkeepingFee = airbnbBookkeepingFee(details.airbnb?.properties ?? 0);
+        }
+        else if (industry === "property") {
+            refBookkeepingFee = propertyMinBookkeepingFee(vatRegistered);
+        }
+        else {
+            const refAddon = TXNS_BANDS[details.txnsBand].addon;
+            refBookkeepingFee = r5((BOOKKEEPING_BASE + refAddon) * softwareUpliftMultiplier(details.extraSoftware.length));
+        }
+        const refVatSurcharge = vatRegistered && industry !== "property" ? r5(refBookkeepingFee * VAT_SURCHARGE_PCT) : 0;
+        const refAccountsFee = industry === "property"
+            ? r5(propertyAccountsFee((details.propertyRows ?? []).reduce((s, p) => s + p.count, 0)))
+            : r5(interp(turnover, ACCOUNTS_BELOW_FLAT, ACCOUNTS_ANCHORS));
+        mgmtReferenceBase =
+            (refBookkeepingFee + refVatSurcharge + refAccountsFee) *
+                (industry !== "property" ? revenueUpliftMultiplier(turnover) : 1);
+    }
+    let rawPackage = bespoke
+        ? (cfg.bespokeMonthly ?? 0)
+        : (bookkeepingFee + vatSurcharge + payrollFee + accountsFee + cisFee + voFee) * revenueMult;
+    const soleTraderFloorApplies = clientType === "sole_trader" && !bespoke && hasMonthlyServices(cfg, clientType);
+    if (soleTraderFloorApplies && rawPackage < FLOOR_SOLE_TRADER) {
+        rawPackage = FLOOR_SOLE_TRADER;
+    }
+    const packageFeeBeforeWeekly = bespoke
+        ? rawPackage
+        : r5((rawPackage * settings.monthlyPct) / 100);
+    const weeklyUpliftFee = bespoke
+        ? 0
+        : r5((bookkeepingWeeklyUplift * settings.monthlyPct) / 100);
+    const packageFee = packageFeeBeforeWeekly + weeklyUpliftFee;
+    const includes = [];
+    if (cfg.bookkeeping)
+        includes.push(industry === "airbnb"
+            ? `Bookkeeping (${details.airbnb?.properties ?? 0} Airbnb propert${(details.airbnb?.properties ?? 0) === 1 ? "y" : "ies"}, ${details.airbnb?.software || "software TBC"})`
+            : industry === "property"
+                ? `Bookkeeping (property portfolio: ${(details.propertyRows ?? []).map((p) => `${p.count}x ${p.type}`).join(", ")})`
+                : `Bookkeeping (${TXNS_BANDS[details.txnsBand].label}, ${cfg.bookkeeping.weekly ? "weekly" : "monthly"}${details.extraSoftware.length ? ", incl. additional software/portals" : ""})`);
+    if (cfg.vat)
+        includes.push(`VAT returns (${cfg.vat.freq}, ${cfg.vat.scheme === "flatrate" ? "flat rate" : "standard"} scheme${cfg.vat.overseas ? ", overseas sales" : ""}${cfg.vat.partialExempt ? ", partial exempt" : ""})`);
+    if (doAccounts)
+        includes.push(industry === "property"
+            ? `Annual accounts (property portfolio: ${(details.propertyRows ?? []).reduce((s, p) => s + p.count, 0)} properties)`
+            : `Annual accounts (turnover ${turnoverBand.label})`);
+    if (cfg.payroll)
+        includes.push(`Payroll (${cfg.payroll.totalStaff} employee${cfg.payroll.totalStaff === 1 ? "" : "s"}, ${PAYROLL_FREQ_LABELS[cfg.payroll.freqIndex].toLowerCase()}${hourlyCount > 0 ? `, ${hourlyCount} hourly/commission` : ""})`);
+    if (cfg.cis)
+        includes.push(`CIS (${[cfg.cis.sub && "subcontractor", cfg.cis.con && "contractor"].filter(Boolean).join(" + ")})`);
+    if (clientType === "ltd" && cfg.vo)
+        includes.push("Virtual office");
+    if (clientType === "sole_trader" && cfg.mtdIt)
+        includes.push("MTD for Income Tax");
+    if (packageFee > 0 || includes.length > 0) {
+        items.push({
+            name: "Monthly package",
+            desc: bespoke ? ["Bespoke quote", ...includes].join(" · ") : includes.join(" · "),
+            fee: packageFee,
+            freq: "month",
+        });
+        monthly += packageFee;
+    }
+    if (clientType === "ltd" && cfg.mgmt) {
+        if (bespoke) {
+            const bespokeMgmtFee = cfg.bespokeMgmtFee ?? 0;
+            items.push({
+                name: "Management accounts",
+                desc: `${cfg.mgmt.tier === "advisor" ? "Advisor" : "Essential"} · ${cfg.mgmt.freq === "monthly" ? "Monthly" : "Quarterly"} · billed separately`,
+                fee: bespokeMgmtFee,
+                freq: "month",
+            });
+            monthly += bespokeMgmtFee;
+        }
+        else {
+            const tierPct = cfg.mgmt.tier === "advisor" ? settings.mgmtAdvisorPct : settings.mgmtEssentialPct;
+            const quarterlyMgmtFee = r5((mgmtReferenceBase * tierPct) / 100);
+            const mgmtFee = cfg.mgmt.freq === "monthly" ? quarterlyMgmtFee * MGMT_MONTHLY_MULT : quarterlyMgmtFee;
+            if (mgmtFee > 0) {
+                items.push({
+                    name: "Management accounts",
+                    desc: `${cfg.mgmt.tier === "advisor" ? "Advisor" : "Essential"} · ${cfg.mgmt.freq === "monthly" ? "Monthly" : "Quarterly"} · billed separately`,
+                    fee: mgmtFee,
+                    freq: "month",
+                });
+                monthly += mgmtFee;
+            }
+        }
+    }
+    if (clientType === "ltd" && cfg.setup) {
+        items.push({
+            name: "Company set-up",
+            desc: "One-off service fee",
+            fee: SETUP_FEE,
+            freq: "one-off",
+        });
+        onceoff += SETUP_FEE;
+        items.push({
+            name: "Companies House fee",
+            desc: "Recharged at cost · no VAT",
+            fee: COMPANIES_HOUSE_RECHARGE,
+            freq: "one-off",
+        });
+        onceoffNoVat += COMPANIES_HOUSE_RECHARGE;
+    }
+    return {
+        items,
+        monthly,
+        onceoff,
+        onceoffNoVat,
+        packageFee,
+        standaloneAccountsFee: standaloneAccountsFee(industry, turnover, details.propertyRows),
+    };
+}
+function saPersonFee(cfg, settings = DEFAULT_SETTINGS) {
+    if (!cfg.needed)
+        return 0;
+    let fee = SA_BASE;
+    if (cfg.soleTrader)
+        fee += SA_SOLE_TRADER;
+    if (cfg.propertyCount > 0)
+        fee += cfg.propertyCount * SA_PROPERTY_PER;
+    if (cfg.investments)
+        fee += SA_INVESTMENTS;
+    return r5((fee * settings.annualPct) / 100);
+}
+function autoCatchup(yearEnd, targetDate, monthlyFee, settings = DEFAULT_SETTINGS, now = new Date()) {
+    if (!yearEnd || !monthlyFee)
+        return null;
+    const yeRaw = new Date(`${yearEnd}T00:00:00`);
+    const target = targetDate ? new Date(`${targetDate}T00:00:00`) : now;
+    const lastYE = new Date(target.getFullYear(), yeRaw.getMonth(), yeRaw.getDate());
+    if (lastYE > target)
+        lastYE.setFullYear(lastYE.getFullYear() - 1);
+    let months = (target.getFullYear() - lastYE.getFullYear()) * 12 +
+        (target.getMonth() - lastYE.getMonth());
+    if (target.getDate() < lastYE.getDate()) {
+        months -= 1;
+    }
+    months = Math.max(0, months);
+    if (Number.isNaN(months))
+        return null;
+    if (months <= CATCHUP_FREE_MONTHS)
+        return null;
+    const chargeableMonths = months;
+    return {
+        months,
+        chargeableMonths,
+        fee: r5(monthlyFee * (settings.catchupPct / 100) * chargeableMonths),
+    };
+}
+function buildAdditionalItems(input) {
+    const { fees, yearEnd, targetDate, includeAutoCatchup, catchupOverride, extraCatchup, accountsOverdue, people, clientType, cfg, settings, } = input;
+    const items = [];
+    let onceoffAdd = 0;
+    const overdueDefault = overdueAccountsFee(fees.standaloneAccountsFee, !isAccountsOnlyForOverdueDiscount(cfg, clientType));
+    const overdueRaw = accountsOverdue.flagged ? (accountsOverdue.override ?? overdueDefault) : 0;
+    const overdueFee = overdueRaw > 0 ? overdueRaw : 0;
+    if (overdueFee > 0) {
+        items.push({
+            name: `Annual accounts currently due${accountsOverdue.override !== null ? " (edited)" : ""}`,
+            desc: "One-off fee",
+            fee: overdueFee,
+            freq: "one-off",
+        });
+        onceoffAdd += overdueFee;
+    }
+    const auto = includeAutoCatchup
+        ? autoCatchup(yearEnd, targetDate, fees.packageFee, settings)
+        : null;
+    const catchupRaw = auto ? (catchupOverride ?? auto.fee) : 0;
+    const catchupFee = catchupRaw > 0 ? catchupRaw : 0;
+    if (catchupFee > 0) {
+        items.push({
+            name: `Alignment fee for current year${catchupOverride !== null ? " (edited)" : ""}`,
+            desc: "One-off fee",
+            fee: catchupFee,
+            freq: "one-off",
+        });
+        onceoffAdd += catchupFee;
+    }
+    for (const entry of extraCatchup) {
+        if (entry.fee > 0) {
+            items.push({
+                name: entry.desc || "Alignment fee for current year",
+                desc: "One-off fee",
+                fee: entry.fee,
+                freq: "one-off",
+            });
+            onceoffAdd += entry.fee;
+        }
+    }
+    const saBakedIn = saBakedIntoPackage(cfg, clientType);
+    const saItems = saBakedIn
+        ? []
+        : people
+            .map((p) => {
+            const fee = saPersonFee(p.sa, settings);
+            const parts = [];
+            if (p.sa.propertyCount > 0) {
+                parts.push(`${p.sa.propertyCount} propert${p.sa.propertyCount === 1 ? "y" : "ies"}`);
+            }
+            if (p.sa.soleTrader)
+                parts.push("sole trader income");
+            if (p.sa.investments)
+                parts.push("investment income");
+            return {
+                name: p.name.trim() || "Director",
+                fee,
+                desc: parts.length ? `+${parts.join(", ")}` : "",
+            };
+        })
+            .filter((x) => x.fee > 0);
+    const saTotal = saItems.reduce((s, x) => s + x.fee, 0);
+    return {
+        items,
+        onceoffAdd,
+        auto,
+        catchupFee,
+        overdueDefault,
+        overdueFee,
+        saBakedIn,
+        saItems,
+        saTotal,
+    };
+}
+
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return "£"+Math.round(n).toLocaleString("en-GB")};
+var fmt2=function(n){return "£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var ukDate=function(d){return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()};
+
+var SERVICES=[["bookkeeping","Bookkeeping"],["vat","VAT"],["payroll","Payroll"],["cis","CIS"],["accounts","Annual accounts"],["mgmt","Management accounts"],["vo","Virtual office"],["setup","Company set-up"]];
+var SETTING_FIELDS=[["monthlyPct","Monthly package",0,200],["catchupPct","Catch-up (% of monthly, per month)",0,50],["annualPct","Self assessment fees",0,200],["mgmtEssentialPct","Management accounts: Essential",0,200],["mgmtAdvisorPct","Management accounts: Advisor",0,200]];
+
+var settings=Object.assign({},DEFAULT_SETTINGS);
+var catchup={include:true,override:null};
+var overdueOverride=null;
+var extras=[];
+var propRows=[{type:"",count:1}];
+var people=[];
+var depLines={monthly:true,alignment:true,catchup:true};
+
+/* ---------- build static options ---------- */
+INDUSTRIES.filter(function(i){return i.key!=="bespoke"}).forEach(function(i){$("industry").insertAdjacentHTML("beforeend",'<option value="'+i.key+'">'+esc(i.label)+'</option>')});
+Object.keys(TXNS_BANDS).forEach(function(k){$("txns").insertAdjacentHTML("beforeend",'<option value="'+k+'"'+(k==="76-150"?" selected":"")+'>'+esc(TXNS_BANDS[k].label)+'</option>')});
+EXTRA_SOFTWARE_OPTIONS.forEach(function(o){$("swList").insertAdjacentHTML("beforeend",'<label class="check"><input type="checkbox" class="sw" value="'+o.key+'"> '+esc(o.label)+'</label>')});
+AIRBNB_SOFTWARE_OPTIONS.forEach(function(s){$("abSw").insertAdjacentHTML("beforeend",'<option>'+esc(s)+'</option>')});
+PAYROLL_FREQ_LABELS.forEach(function(l,i){$("payFreq").insertAdjacentHTML("beforeend",'<option value="'+i+'"'+(i===3?" selected":"")+'>'+l+'</option>')});
+PAY_ADJUSTMENT_OPTIONS.forEach(function(o){$("adjList").insertAdjacentHTML("beforeend",'<label class="check"><input type="checkbox" class="adj" value="'+o.key+'"> '+esc(o.label)+'</label>')});
+SERVICES.forEach(function(s){$("ticks").insertAdjacentHTML("beforeend",'<label class="tick" data-svc="'+s[0]+'"><input type="checkbox" id="svc_'+s[0]+'"> '+s[1]+'</label>')});
+SETTING_FIELDS.forEach(function(f){$("settingsGrid").insertAdjacentHTML("beforeend",'<div class="field"><label for="set_'+f[0]+'">'+f[1]+'</label><input type="number" id="set_'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" value="'+DEFAULT_SETTINGS[f[0]]+'"></div>')});
+$("turnover").max=TURNOVER_BANDS.length-1;
+
+/* ---------- dynamic lists ---------- */
+function renderPropRows(){
+  $("propRows").innerHTML=propRows.map(function(r,j){
+    return '<div class="row"><div class="grow"><select data-prop-type="'+j+'"><option value="">Type of property</option>'+PROPERTY_TYPES.map(function(t){return '<option'+(t===r.type?" selected":"")+'>'+t+'</option>'}).join("")+'</select></div><div style="width:120px"><input type="number" min="0" placeholder="Number" data-prop-count="'+j+'" value="'+(r.count||"")+'"></div>'+(propRows.length>1?'<button class="x" type="button" data-prop-del="'+j+'" aria-label="Remove">✕</button>':'')+'</div>';
+  }).join("");
+}
+function renderExtras(){
+  $("extraRows").innerHTML=extras.map(function(x,j){
+    return '<div class="row"><div class="grow"><input type="text" placeholder="Catch-up description (e.g. prior year accounts)" data-ex-desc="'+j+'" value="'+esc(x.desc)+'"></div><div style="width:120px"><input type="number" placeholder="£" data-ex-fee="'+j+'" value="'+(x.fee||"")+'"></div><button class="x" type="button" data-ex-del="'+j+'" aria-label="Remove">✕</button></div>';
+  }).join("");
+}
+function newPerson(){return {name:"",sa:{needed:false,dividends:false,soleTrader:false,propertyCount:0,investments:false}}}
+function renderPeople(){
+  $("people").innerHTML=people.map(function(p,j){
+    var s=p.sa;
+    return '<div class="person" data-person="'+j+'"><div class="top"><span class="badge">'+(j===0?"Primary":"Director")+'</span><div class="grow"><input type="text" placeholder="Name (optional)" data-p="name" value="'+esc(p.name)+'"></div>'+(j>0?'<button class="x" type="button" data-p-del="'+j+'" aria-label="Remove">✕</button>':'')+'</div>'+
+      '<label class="check" style="margin-top:12px"><input type="checkbox" data-p="needed"'+(s.needed?" checked":"")+'> Needs self assessment <span class="fee-tag" data-p-fee></span></label>'+
+      (s.needed?'<div class="grid c4" style="margin-top:12px">'+
+        '<div class="field"><label>Dividends?</label><select data-p="dividends"><option value="no">No</option><option value="yes"'+(s.dividends?" selected":"")+'>Yes</option></select></div>'+
+        '<div class="field"><label>Sole trader income?</label><select data-p="soleTrader"><option value="no">No</option><option value="yes"'+(s.soleTrader?" selected":"")+'>Yes</option></select></div>'+
+        '<div class="field"><label>Properties <span class="val" data-p-propval>'+s.propertyCount+'</span></label><input type="range" min="0" max="20" data-p="propertyCount" value="'+s.propertyCount+'"></div>'+
+        '<div class="field"><label>Other investments?</label><select data-p="investments"><option value="no">No</option><option value="yes"'+(s.investments?" selected":"")+'>Yes</option></select></div>'+
+      '</div>':'')+'</div>';
+  }).join("");
+}
+
+/* ---------- read the form into the engine's shape ---------- */
+function on(k){return $("svc_"+k).checked}
+function readCfg(industry){
+  var details={txnsBand:$("txns").value,extraSoftware:$("swToggle").checked?Array.prototype.map.call(document.querySelectorAll(".sw:checked"),function(e){return e.value}):[]};
+  if(industry==="airbnb")details.airbnb={properties:Number($("abProps").value),software:$("abSw").value};
+  if(industry==="property")details.propertyRows=propRows.map(function(r){return {type:r.type,count:Number(r.count)||0}});
+  var cfg={turnoverBandIndex:Number($("turnover").value),bookkeepingDetails:details};
+  if(on("bookkeeping"))cfg.bookkeeping={weekly:$("bkFreq").value==="weekly"};
+  if(on("vat"))cfg.vat={freq:$("vatFreq").value,scheme:$("vatScheme").value,overseas:$("vatOverseas").value==="yes",partialExempt:$("vatPE").value==="yes"};
+  if(on("accounts"))cfg.accounts=true;
+  if(on("payroll")){
+    cfg.payroll={totalStaff:Number($("payTotal").value),salariedCount:Number($("paySal").value),freqIndex:Number($("payFreq").value),adjustments:$("adjToggle").checked?Array.prototype.map.call(document.querySelectorAll(".adj:checked"),function(e){return e.value}):[]};
+  }
+  if(on("mgmt"))cfg.mgmt={tier:$("mgmtTier").value,freq:$("mgmtFreq").value};
+  if(on("cis"))cfg.cis={sub:$("cisSub").checked,con:$("cisCon").checked};
+  if(on("vo"))cfg.vo=true;
+  if(on("setup"))cfg.setup=true;
+  return cfg;
+}
+
+/* ---------- main update ---------- */
+function update(){
+  var industry=$("industry").value;
+  var isAirbnb=industry==="airbnb",isProperty=industry==="property";
+
+  // visibility + labels
+  $("turnoverWrap").hidden=isProperty;
+  $("turnoverVal").textContent=TURNOVER_BANDS[Number($("turnover").value)].label;
+  $("bkStandard").hidden=isAirbnb||isProperty;
+  $("bkAirbnb").hidden=!isAirbnb;
+  $("bkProperty").hidden=!isProperty;
+  $("bkHead").textContent=isProperty?"Property portfolio (drives the annual accounts fee)":"Bookkeeping details";
+  $("bkFreqWrap").style.visibility=on("bookkeeping")?"visible":"hidden";
+  $("swList").hidden=!$("swToggle").checked;
+  $("abPropsVal").textContent=$("abProps").value;
+  $("vatPanel").hidden=!on("vat");
+  $("payPanel").hidden=!on("payroll");
+  $("mgmtPanel").hidden=!on("mgmt");
+  $("cisPanel").hidden=!on("cis");
+  $("adjList").hidden=!$("adjToggle").checked;
+  var tot=Number($("payTotal").value);
+  $("paySal").max=tot;
+  if(Number($("paySal").value)>tot)$("paySal").value=tot;
+  $("payTotalVal").textContent=tot;
+  $("paySalVal").textContent=$("paySal").value+" / hourly "+(tot-Number($("paySal").value));
+  SERVICES.forEach(function(s){document.querySelector('[data-svc="'+s[0]+'"]').classList.toggle("on",on(s[0]))});
+  SETTING_FIELDS.forEach(function(f){var v=Number($("set_"+f[0]).value);settings[f[0]]=isFinite(v)?v:DEFAULT_SETTINGS[f[0]]});
+
+  // pricing - straight through the live engine
+  var cfg=readCfg(industry);
+  var ctx={clientType:"ltd",industry:industry,settings:settings};
+  var fees=calcCompanyFees(cfg,ctx);
+  var add=buildAdditionalItems({
+    fees:fees,yearEnd:$("yearEnd").value,targetDate:"",
+    includeAutoCatchup:catchup.include,catchupOverride:catchup.override,
+    extraCatchup:extras.map(function(x){return {desc:x.desc,fee:Number(x.fee)||0}}),
+    accountsOverdue:{flagged:$("overdue").checked,override:overdueOverride},
+    people:people.map(function(p){return {name:p.name,sa:p.sa}}),
+    clientType:"ltd",cfg:cfg,settings:settings
+  });
+  var catchupTotal=extras.reduce(function(s,x){return s+(Number(x.fee)||0)},0);
+  var depLinesCfg={};Object.keys(depLines).forEach(function(k){depLinesCfg[k]={on:depLines[k]}});
+  var depItems=depositLineItems({required:$("depOn").checked,override:null,extra:[],lines:depLinesCfg},fees.monthly,add.catchupFee,catchupTotal);
+  var dep=depositTotals(depItems);
+
+  // catch-up box
+  var cb="";
+  if(add.auto){
+    cb='<div class="warnbox"><span class="lbl">Alignment fee for current year'+(catchup.override===null?' → suggested '+fmt(add.auto.fee)+' + VAT':'')+'</span><span class="ctl"><input type="number" id="catchupInput" value="'+(catchup.override!==null?catchup.override:add.auto.fee)+'">'+(catchup.override!==null?'<button class="link" type="button" id="catchupReset">reset</button>':'')+'<button class="link" type="button" id="catchupRemove">Remove</button></span></div>';
+  } else if(!catchup.include && !$("overdue").checked){
+    cb='<button class="link" type="button" id="catchupReadd" style="margin-bottom:6px">Re-add auto catch-up fee</button>';
+  }
+  if(document.activeElement&&document.activeElement.id==="catchupInput"){ /* keep the input the user is typing in */ }
+  else $("catchupBox").innerHTML=cb;
+  $("catchupHint").textContent=$("yearEnd").value
+    ? (add.auto?add.auto.months+" months since the last year end, as of today ("+ukDate(new Date())+"). Charged at "+settings.catchupPct+"% of the monthly fee per month.":"6 months or fewer since the last year end, as of today ("+ukDate(new Date())+"), so no alignment fee.")
+    : "Add a year end to work out the alignment fee. It applies once it's more than 6 months since the year end.";
+
+  // overdue box
+  if(!(document.activeElement&&document.activeElement.id==="overdueInput")){
+    $("overdueBox").innerHTML=$("overdue").checked
+      ? '<div class="warnbox"><span class="lbl">Proposed fee'+(overdueOverride===null?' → suggested '+fmt(add.overdueDefault)+' + VAT':'')+'</span><span class="ctl"><input type="number" id="overdueInput" value="'+(overdueOverride!==null?overdueOverride:add.overdueDefault)+'">'+(overdueOverride!==null?'<button class="link" type="button" id="overdueReset">reset</button>':'')+'</span></div>'
+      : "";
+  }
+
+  // per-person SA fee tags
+  people.forEach(function(p,j){
+    var el=document.querySelector('[data-person="'+j+'"] [data-p-fee]');
+    var f=saPersonFee(p.sa,settings);
+    if(el)el.textContent=p.sa.needed&&f>0?fmt(f)+"/yr + VAT":"";
+    var pv=document.querySelector('[data-person="'+j+'"] [data-p-propval]');
+    if(pv)pv.textContent=p.sa.propertyCount;
+  });
+
+  // deposit box
+  var depDefaults={monthly:fees.monthly,alignment:add.catchupFee,catchup:Math.round(catchupTotal*0.5)};
+  var db="";
+  if($("depOn").checked){
+    ["monthly","alignment","catchup"].forEach(function(k){
+      if(depDefaults[k]<=0)return;
+      db+='<div class="row" style="justify-content:space-between"><label class="check"><input type="checkbox" data-dep="'+k+'"'+(depLines[k]?" checked":"")+'> '+DEPOSIT_LINE_LABELS[k]+'</label><span style="font-weight:600;'+(depLines[k]?"":"color:var(--slate);text-decoration:line-through")+'">'+fmt(depDefaults[k])+'</span></div>';
+    });
+    db+=db?'<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:4px"><strong>Deposit total</strong><strong>'+fmt(dep.net)+' + VAT <span style="font-weight:400;color:var(--slate)">· '+fmt2(dep.gross)+' collected</span></strong></div>':'<p class="hint" style="margin:0">Tick a monthly service to set the deposit.</p>';
+  }
+  $("depBox").innerHTML=db;
+
+  // quote panel
+  var name=$("coName").value.trim();
+  $("qCo").textContent=name||"";
+  var pkg=fees.items.filter(function(i){return i.name==="Monthly package"})[0];
+  var mgmt=fees.items.filter(function(i){return i.name==="Management accounts"})[0];
+  var main="";
+  if(pkg||mgmt){
+    main+='<div class="q-big">'+fmt(fees.packageFee)+'<span class="u">/month + VAT</span></div>';
+    if(mgmt)main+='<div class="q-mgmt">+ '+fmt(mgmt.fee)+'<span class="u">/month + VAT for management accounts</span></div>';
+    if(pkg&&pkg.desc)main+='<ul class="q-desc">'+pkg.desc.split(" · ").map(function(d){return "<li>"+esc(d)+"</li>"}).join("")+(mgmt?"<li>Management accounts ("+esc(mgmt.desc.replace(" · billed separately","").replace(" · ",", "))+")</li>":"")+'</ul>';
+  } else {
+    main='<p class="q-empty">Tick a service to see the price.</p>';
+  }
+  $("qMain").innerHTML=main;
+  $("mbarVal").textContent=pkg||mgmt?fmt(fees.packageFee)+"/mo"+(mgmt?" + "+fmt(mgmt.fee):""):"-";
+
+  var oneOffs=add.items.concat(fees.items.filter(function(i){return i.freq!=="month"}));
+  var lists="";
+  if(oneOffs.length){
+    var ooTotal=oneOffs.reduce(function(s,i){return s+i.fee},0);
+    lists+='<div class="q-list"><h4>One-off fees</h4>'+oneOffs.map(function(i){return '<div class="q-item"><span class="n">'+esc(i.name)+(i.desc&&i.desc!=="One-off fee"?'<span class="d">'+esc(i.desc)+'</span>':'')+'</span><span class="f">'+fmt(i.fee)+(i.name!=="Companies House fee"?" + VAT":"")+'</span></div>'}).join("")+(oneOffs.length>1?'<div class="q-item total"><span class="n">Total one-off</span><span class="f">'+fmt(ooTotal)+(oneOffs.some(function(i){return i.name==="Companies House fee"})?"":" + VAT")+'</span></div>':'')+'</div>';
+  }
+  if(add.saItems.length){
+    lists+='<div class="q-list"><h4>Self assessment</h4>'+add.saItems.map(function(s){return '<div class="q-item"><span class="n">'+esc(s.name.trim()||"Director")+'\'s self assessment'+(s.desc?'<span class="d">'+esc(s.desc)+'</span>':'')+'</span><span class="f">'+fmt(s.fee)+'/yr + VAT</span></div>'}).join("")+'</div>';
+  }
+  if(depItems.length){
+    lists+='<div class="q-list"><h4>Deposit at onboarding</h4>'+depItems.map(function(d){return '<div class="q-item"><span class="n">'+esc(depositLineName(d.desc))+'</span><span class="f">'+fmt(d.fee)+' + VAT</span></div>'}).join("")+'<div class="q-item total"><span class="n">Deposit total</span><span class="f">'+fmt(dep.net)+' + VAT</span></div></div>';
+  }
+  $("qLists").innerHTML=lists;
+
+  // plain-text quote for copying
+  var t=[];
+  t.push("Quote"+(name?" for "+name:""));
+  if(pkg||mgmt){
+    t.push("Monthly fee: "+fmt(fees.packageFee)+"/month + VAT");
+    if(pkg&&pkg.desc)pkg.desc.split(" · ").forEach(function(d){t.push("  - "+d)});
+    if(mgmt)t.push("Management accounts: "+fmt(mgmt.fee)+"/month + VAT ("+mgmt.desc.replace(" · billed separately","").replace(" · ",", ")+")");
+  }
+  if(oneOffs.length){t.push("");t.push("One-off fees:");oneOffs.forEach(function(i){t.push("  - "+i.name+": "+fmt(i.fee)+(i.name!=="Companies House fee"?" + VAT":" (no VAT)"))})}
+  if(add.saItems.length){t.push("");t.push("Self assessment:");add.saItems.forEach(function(s){t.push("  - "+(s.name.trim()||"Director")+": "+fmt(s.fee)+"/yr + VAT")})}
+  if(depItems.length){t.push("");t.push("Deposit at onboarding: "+fmt(dep.net)+" + VAT")}
+  quoteText=t.join("\n");
+}
+var quoteText="";
+
+/* ---------- events ---------- */
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(el.id==="catchupInput"){catchup.override=el.value===""?null:Number(el.value);update();return}
+  if(el.id==="overdueInput"){overdueOverride=el.value===""?null:Number(el.value);update();return}
+  if(el.dataset.propType!==undefined){propRows[+el.dataset.propType].type=el.value}
+  if(el.dataset.propCount!==undefined){propRows[+el.dataset.propCount].count=Number(el.value)}
+  if(el.dataset.exDesc!==undefined){extras[+el.dataset.exDesc].desc=el.value}
+  if(el.dataset.exFee!==undefined){extras[+el.dataset.exFee].fee=Number(el.value)}
+  var pe=el.closest&&el.closest("[data-person]");
+  if(pe&&el.dataset.p){
+    var p=people[+pe.dataset.person],k=el.dataset.p;
+    if(k==="name")p.name=el.value;
+    else if(k==="needed"){p.sa.needed=el.checked;renderPeople()}
+    else if(k==="propertyCount")p.sa.propertyCount=Number(el.value);
+    else p.sa[k]=el.value==="yes";
+  }
+  if(el.dataset.dep){depLines[el.dataset.dep]=el.checked}
+  if(el.id==="industry"){ if(el.value==="property")renderPropRows(); }
+  update();
+});
+document.addEventListener("click",function(e){
+  var el=e.target.closest("button");if(!el)return;
+  if(el.id==="catchupRemove"){catchup={include:false,override:null};update()}
+  else if(el.id==="catchupReset"){catchup.override=null;update()}
+  else if(el.id==="catchupReadd"){catchup={include:true,override:null};update()}
+  else if(el.id==="overdueReset"){overdueOverride=null;update()}
+  else if(el.id==="addExtra"){extras.push({desc:"",fee:0});renderExtras();update()}
+  else if(el.dataset.exDel!==undefined){extras.splice(+el.dataset.exDel,1);renderExtras();update()}
+  else if(el.id==="addProp"){propRows.push({type:"",count:1});renderPropRows();update()}
+  else if(el.dataset.propDel!==undefined){propRows.splice(+el.dataset.propDel,1);renderPropRows();update()}
+  else if(el.id==="addPerson"){people.push(newPerson());renderPeople();update()}
+  else if(el.dataset.pDel!==undefined){people.splice(+el.dataset.pDel,1);renderPeople();update()}
+  else if(el.id==="resetSettings"){SETTING_FIELDS.forEach(function(f){$("set_"+f[0]).value=DEFAULT_SETTINGS[f[0]]});update()}
+  else if(el.id==="resetAll"){if(confirm("Clear this quote and start again?"))location.reload()}
+  else if(el.id==="copyQuote"){
+    var done=function(){el.textContent="Copied";el.classList.add("done");setTimeout(function(){el.textContent="Copy quote";el.classList.remove("done")},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(quoteText).then(done,function(){prompt("Copy the quote:",quoteText)})}
+    else prompt("Copy the quote:",quoteText);
+  }
+});
+// tidy the catch-up / overdue boxes once the user leaves the field
+document.addEventListener("focusout",function(e){ if(e.target.id==="catchupInput"||e.target.id==="overdueInput") setTimeout(update,0) });
+
+people.push(newPerson());
+renderPeople();renderPropRows();renderExtras();update();
+})();
+</script>
+</body>
+</html>
