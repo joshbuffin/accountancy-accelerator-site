@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Set-up checklist - Accountancy Accelerator</title>
+<meta name="description" content="Everything to set up before you take on clients, in the same order as Level 2 - Setting up.">
+<link rel="canonical" href="https://www.accountancyaccelerator.com/setup-checklist/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--card:#F5F5F7;--ink:#111111;--muted:#555555;--slate:#6E6E73;--line:#E2E2E2;--gold:#F26B1D;--gold-soft:#C2410C;--radius:22px;--container:1100px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.18em;text-decoration:none}
+.navtag{font-size:13px;color:var(--slate);text-align:right}
+.hero{padding:clamp(72px,11vw,140px) 0 clamp(40px,6vw,72px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:20px}
+h1{font-size:clamp(44px,8vw,96px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.gold-t{color:var(--gold-soft)}
+.lead{font-size:clamp(18px,2.1vw,24px);color:var(--muted);max-width:760px;margin-top:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1),border-color .3s ease,background-color .3s ease}
+.box:hover{transform:translateY(-4px);border-color:var(--gold);background-color:#FFF8F3;box-shadow:0 18px 40px -18px rgba(242,107,29,.45)}
+.box h2{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13px}
+@media (prefers-reduced-motion:reduce){.box{transition:none}.box:hover{transform:none}}
+
+.hero.tight{padding:clamp(24px,4vh,48px) 0 clamp(20px,3vh,32px)}
+.hero.tight h1{font-size:clamp(36px,5vw,60px)}
+.hero.tight .eyebrow{margin-bottom:10px}
+.hero.tight .lead{margin-top:16px;font-size:clamp(16px,2vw,20px)}
+.sec-label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 14px}
+.heads{display:grid;gap:14px;padding-bottom:8px}
+.heads.cols-1{grid-template-columns:minmax(0,1fr);max-width:360px}
+.heads.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.heads.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.heads .box{padding:18px 20px;display:flex;align-items:center;gap:12px;min-height:76px;text-decoration:none;color:inherit}
+.heads .box h2{font-size:clamp(16px,1.5vw,20px);line-height:1.2}
+.heads .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.checks{display:flex;flex-direction:column;gap:20px;padding:32px 0 48px}
+.checks .box:hover{transform:none;box-shadow:none;border-color:var(--line);background-color:var(--card)}
+.phase-label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px}
+.assigned{display:inline-flex;align-items:center;margin-top:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--gold-soft);font-size:13px;font-weight:600;line-height:1.3;max-width:100%}
+.points-h{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin:22px 0 4px}
+.points{display:flex;flex-direction:column}
+.point{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.txt{display:flex;gap:12px;flex:1 1 220px;min-width:0;align-items:flex-start}
+.qnum{flex:0 0 22px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.5;padding-top:1px}
+.txt p{color:var(--muted);font-size:clamp(16px,1.7vw,18px);line-height:1.5}
+.pills{display:flex;gap:8px;flex:0 0 auto;border:0;margin:0;padding:0;min-width:0}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+.pill span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.pill:hover span{border-color:var(--gold);background:#FFF8F3}
+.pill input:checked+span{background:var(--gold);border-color:var(--gold);color:#fff}
+.pill input:focus-visible+span{box-shadow:0 0 0 4px rgba(242,107,29,.25)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:4px}
+.clear{font:inherit;font-size:14px;font-weight:600;color:var(--gold-soft);background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.clear:hover{border-color:var(--gold);background:#FFF8F3}
+.clear:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(242,107,29,.25)}
+.pn{display:flex;justify-content:space-between;gap:16px;padding:14px 0 32px;font-size:15px;font-weight:600}
+.pn a{text-decoration:none}
+.pn .next{color:var(--gold-soft);text-align:right;margin-left:auto}
+.pn .prev{margin-right:auto}
+footer.slim{padding:16px 0}
+@media (max-width:900px){.heads.cols-3,.heads.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.heads .box{min-height:0;padding:14px 16px}}
+@media (max-width:640px){
+  nav .wrap{height:auto;min-height:56px;padding-top:10px;padding-bottom:10px;flex-direction:column;align-items:flex-start;gap:4px}
+  .navtag{font-size:12px;line-height:1.35;text-align:left;max-width:100%}
+  .hero.tight{padding:20px 0 16px}
+  .heads{gap:8px}
+  .heads.cols-2,.heads.cols-3,.heads.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heads .box h2{font-size:15px}
+  .checks{padding:24px 0 40px;gap:12px}
+  .checks .box h2{font-size:22px}
+  .point{align-items:flex-start}
+  .pills{width:100%}
+  .pn{font-size:14px;padding:12px 0 24px}
+}
+
+.txt p a{color:var(--gold-soft);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.txt p .note{display:block;font-size:14px;color:var(--slate);margin-top:4px}
+.dl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.dl{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px 18px;text-decoration:none}
+.dl:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+.dl:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(242,107,29,.25)}
+.dl-note{font-size:14px;color:var(--slate)}
+.intro{color:var(--muted);font-size:clamp(16px,1.8vw,18px);max-width:760px;margin-top:14px}
+.print-box{display:none}.print-only{display:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  nav,.dl-row,.foot-row,.pn,.heads,#phases-label{display:none!important}
+  body{font-size:11pt}
+  .hero.tight{padding:0 0 8px}
+  .hero.tight h1{font-size:26pt}
+  .checks{padding:8px 0;gap:10px}
+  .box{background:#fff!important;border:1px solid #ccc;padding:14px 16px;break-inside:auto}
+  .box h2{font-size:16pt}
+  .point{padding:7px 0;break-inside:avoid}
+  .pills{display:none}
+  .print-box{display:inline-block;flex:0 0 14px;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;margin-top:4px}
+  .qnum{display:none}
+  .screen-only{display:none}.print-only{display:inline}
+  .txt p{font-size:10.5pt;color:#222}
+  .txt p a{color:#C2410C}
+  footer.slim{border:0;padding:6px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="/">ACCOUNTANCY ACCELERATOR</a><span class="navtag">Level 2 · Setting up · Checklist</span></div></nav>
+
+<header class="hero tight"><div class="wrap">
+<p class="eyebrow">Level 2 · Setting up</p>
+<h1>Your set-up checklist.</h1>
+<p class="intro">Everything to sort before you take on clients, in the same order as the Level 2 lessons. <span class="screen-only">Tick Yes, No or N/A as you go; your answers are saved in this browser.</span><span class="print-only">Tick each box as you go.</span></p>
+<div class="dl-row"><a class="dl" id="download-pdf" href="aa-set-up-checklist.pdf" download="AA Set-up Checklist.pdf">&#8595; Download as PDF</a><span class="dl-note">Printable version with tick boxes (updated 30 Nov 2026)</span></div>
+</div></header>
+
+<main>
+<section class="wrap" aria-labelledby="phases-label">
+<h2 class="sec-label" id="phases-label">Sections</h2>
+<div class="heads cols-4">
+<a class="box" href="#the-overview"><span class="n">1</span><h2>The Overview and Checklist</h2></a><a class="box" href="#aml-documents"><span class="n">2</span><h2>AML Documents</h2></a><a class="box" href="#gdpr-and-ico"><span class="n">3</span><h2>GDPR and ICO</h2></a><a class="box" href="#insurance"><span class="n">4</span><h2>Insurance</h2></a><a class="box" href="#registering-as-an-agent"><span class="n">5</span><h2>Registering as an Agent</h2></a><a class="box" href="#acsp-registration"><span class="n">6</span><h2>ACSP Registration</h2></a><a class="box" href="#also-set-up"><span class="n">7</span><h2>Also from last year&#x27;s checklist</h2></a>
+</div>
+</section>
+
+<section class="wrap checks" aria-label="Checklist">
+
+<article class="box" id="the-overview">
+<p class="phase-label">Step 1</p>
+<h2>The Overview and Checklist</h2>
+<p class="assigned">Skool: The Overview · Your Checklist</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Watched <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=158dc466b33947909f01ae15a1bb32a6">The Overview</a> and read through this checklist.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Watched The Overview and read through this checklist.">
+<label class="pill"><input type="radio" name="q-1-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-1-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-1-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>Business set up, ideally as a limited company from day one: incorporated at Companies House and registered for Corporation Tax (or registered as self-employed if you are a sole trader). <a href="https://www.gov.uk/limited-company-formation">Set up a limited company</a>.<span class="note">Starting as a sole trader and incorporating later means redoing your agent, AML and insurance details.</span></p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Business set up, ideally as a limited company from day one: incorporated at Companies House and registered for Corporati">
+<label class="pill"><input type="radio" name="q-1-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-1-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-1-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>Business bank account opened in the firm's name.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Business bank account opened in the firm&#x27;s name.">
+<label class="pill"><input type="radio" name="q-1-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-1-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-1-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>VAT registration decided: you must register if taxable turnover goes over £90,000 (or you expect it to in the next 30 days); below that it is optional. <a href="https://www.gov.uk/vat-registration/when-to-register">When to register for VAT</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="VAT registration decided: you must register if taxable turnover goes over £90,000 (or you expect it to in the next 30 da">
+<label class="pill"><input type="radio" name="q-1-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-1-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-1-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>Practising certificate: highly recommended, but up to you. If applying, your professional body's requirements checked: <a href="https://www.aat.org.uk/membership/licensed-membership-be-your-own-boss/apply">AAT</a>, <a href="https://www.accaglobal.com/gb/en/member/practising-certificates-and-licences.html">ACCA</a>, <a href="https://www.icaew.com/technical/practice-resources/practising-certificates">ICAEW</a>.<span class="note">It helps with things like client references for loans and mortgages, but HMRC agent registration and ACSP registration only need approved AML supervision.</span></p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Practising certificate: highly recommended, but up to you">
+<label class="pill"><input type="radio" name="q-1-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-1-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-1-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="aml-documents">
+<p class="phase-label">Step 2</p>
+<h2>AML Documents</h2>
+<p class="assigned">Skool: AML Documents</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>AML supervision <strong>approved</strong> (HMRC or your professional body), proof saved (certificate, renewal email or a screenshot of the public register) and your AML membership number noted. <a href="https://www.gov.uk/guidance/register-or-renew-your-money-laundering-supervision-with-hmrc">Register for AML with HMRC</a>.<span class="note">You need this before you can apply for your HMRC agent services account or register as an ACSP.</span></p></div>
+<fieldset class="pills" role="radiogroup" aria-label="AML supervision approved (HMRC or your professional body), proof saved (certificate, renewal email or a screenshot of th">
+<label class="pill"><input type="radio" name="q-2-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>Watched <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=cfc73bccff5b4c87ae2bb9c0b2f30fae">The Importance of Being Professionally Sceptical</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Watched The Importance of Being Professionally Sceptical.">
+<label class="pill"><input type="radio" name="q-2-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>Firm-wide risk assessment completed using the <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=1b81c78f6d9f4ac2948d28993b3a1117">Firm-Wide Risk Assessment Template</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Firm-wide risk assessment completed using the Firm-Wide Risk Assessment Template.">
+<label class="pill"><input type="radio" name="q-2-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>AML policies and procedures tailored to your firm using the <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=6ebca37c96794840b26bcd81408915a6">AML Policy and Procedures Template</a>, with your MLRO (nominated officer) named.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="AML policies and procedures tailored to your firm using the AML Policy and Procedures Template, with your MLRO (nominate">
+<label class="pill"><input type="radio" name="q-2-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>Client due diligence and risk assessment process ready for every new client, using the <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=9dbc6df786fe4887835bb02fa3e32f1c">CDD and Risk Assessment Template</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Client due diligence and risk assessment process ready for every new client, using the CDD and Risk Assessment Template.">
+<label class="pill"><input type="radio" name="q-2-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">6</span><p>Internal suspicion report and MLRO decision record saved (<a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=d4e49121918e42b5962d2b86f3afca8b">template</a>), and you know external reports go through the <a href="https://sarsreporting.nationalcrimeagency.gov.uk/">NCA SAR Portal</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Internal suspicion report and MLRO decision record saved (template), and you know external reports go through the NCA SA">
+<label class="pill"><input type="radio" name="q-2-6" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-6" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-6" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">7</span><p>Anyone who deals with clients has been trained on your AML procedures and knows to report suspicions to your MLRO.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Anyone who deals with clients has been trained on your AML procedures and knows to report suspicions to your MLRO.">
+<label class="pill"><input type="radio" name="q-2-7" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-2-7" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-2-7" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="gdpr-and-ico">
+<p class="phase-label">Step 3</p>
+<h2>GDPR and ICO</h2>
+<p class="assigned">Skool: ICO Certificate</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Registered with the ICO and paid the data protection fee (most new practices are Tier 1: £52 a year, or £47 by Direct Debit). <a href="https://ico.org.uk/for-organisations/data-protection-fee/">ICO data protection fee</a>. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=b93daa8faecf414f9091929d0a755608">ICO Certificate</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Registered with the ICO and paid the data protection fee (most new practices are Tier 1: £52 a year, or £47 by Direct De">
+<label class="pill"><input type="radio" name="q-3-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>ICO certificate downloaded and saved in your compliance folder, and the renewal date (12 months from registration) in your calendar.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="ICO certificate downloaded and saved in your compliance folder, and the renewal date (12 months from registration) in yo">
+<label class="pill"><input type="radio" name="q-3-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>ICO registration number added to your privacy notice and website footer.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="ICO registration number added to your privacy notice and website footer.">
+<label class="pill"><input type="radio" name="q-3-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>Privacy notice written (the ICO's free generator has a professional services version).</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Privacy notice written (the ICO&#x27;s free generator has a professional services version).">
+<label class="pill"><input type="radio" name="q-3-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>Retention policy set: we suggest 6 years plus the current year for client records; AML CDD records must be kept for at least 5 years after the client relationship ends.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Retention policy set: we suggest 6 years plus the current year for client records; AML CDD records must be kept for at l">
+<label class="pill"><input type="radio" name="q-3-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">6</span><p>Data security basics in place: strong passwords and 2FA, encrypted devices and paid software.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Data security basics in place: strong passwords and 2FA, encrypted devices and paid software.">
+<label class="pill"><input type="radio" name="q-3-6" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-6" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-6" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">7</span><p>Checked how each software and AI tool handles client data before using it.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Checked how each software and AI tool handles client data before using it.">
+<label class="pill"><input type="radio" name="q-3-7" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-3-7" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-3-7" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="insurance">
+<p class="phase-label">Step 4</p>
+<h2>Insurance</h2>
+<p class="assigned">Skool: Insurance Links and Contacts</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Professional indemnity insurance (PII) in place from a provider your professional body accepts, meeting its minimum cover rules. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=2ad3cc72b6db4bea9ff166e1f1a45d4f">Insurance Links and Contacts</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Professional indemnity insurance (PII) in place from a provider your professional body accepts, meeting its minimum cove">
+<label class="pill"><input type="radio" name="q-4-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-4-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-4-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>Policy documents and renewal date saved.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Policy documents and renewal date saved.">
+<label class="pill"><input type="radio" name="q-4-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-4-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-4-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="registering-as-an-agent">
+<p class="phase-label">Step 5</p>
+<h2>Registering as an Agent</h2>
+<p class="assigned">Skool: Registering as an Agent (lessons 1 to 7)</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Watched the folder <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=9d296833792a439e82111fddba893c0b">Overview</a> and read <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=fb66c210fb724cd7887f29636f1aae2f">Agent accounts: where things stand</a>: use one account (the ASA) for everything, and keep the old HMRC online services account ready in the background.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Watched the folder Overview and read Agent accounts: where things stand: use one account (the ASA) for everything, and k">
+<label class="pill"><input type="radio" name="q-5-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p><strong>Set up both accounts:</strong> your agent services account (ASA) for everything (all taxes, all agent codes and all client authorisation requests), <strong>and</strong> the old HMRC online services for agents account in the background as a backup, now. You may never use the old one, but if you suddenly need it you won't be stuck waiting weeks to get it set up.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Set up both accounts: your agent services account (ASA) for everything (all taxes, all agent codes and all client author">
+<label class="pill"><input type="radio" name="q-5-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>AML supervision approved <strong>before</strong> applying for your agent services account (ASA). HMRC reject applications where AML is still pending. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=0f91434d46744c10ad5bd7965d25ccd0">Step 1: Get AML approved, then apply for your ASA</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="AML supervision approved before applying for your agent services account (ASA)">
+<label class="pill"><input type="radio" name="q-5-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>Ready to apply: business Government Gateway ID, firm UTR and its postcode, company and VAT numbers (if you have them), your real business address (not a virtual office), and your relevant individuals (all officers if you have 5 or fewer), each with their own personal Gateway ID.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Ready to apply: business Government Gateway ID, firm UTR and its postcode, company and VAT numbers (if you have them), y">
+<label class="pill"><input type="radio" name="q-5-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>ASA application submitted within 72 days of starting it (<a href="https://www.tax.service.gov.uk/agent-registration/apply">start your ASA application</a>), submission date noted, and progress tracked (<a href="https://www.tax.service.gov.uk/agent-registration/application-status">check your application progress</a>).<span class="note">Since 18 May 2026, applying for an ASA is how you legally register with HMRC as a tax adviser. If you already have an ASA you don't need to register again; HMRC say they'll contact existing holders between April 2027 and March 2028 if they need more information.</span></p></div>
+<fieldset class="pills" role="radiogroup" aria-label="ASA application submitted within 72 days of starting it (start your ASA application), submission date noted, and progres">
+<label class="pill"><input type="radio" name="q-5-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">6</span><p>Your ARN (Agent Reference Number) kept to hand for calls with HMRC, and never shown publicly or in screenshots.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Your ARN (Agent Reference Number) kept to hand for calls with HMRC, and never shown publicly or in screenshots.">
+<label class="pill"><input type="radio" name="q-5-6" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-6" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-6" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">7</span><p>Every agent service you might need requested inside the ASA (Self Assessment, Corporation Tax, PAYE, CIS, VAT and any others), and each agent code logged when it arrives by email. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=d09b3d3c2326425e9c4c94cdc09dec5c">Step 2: Add your agent codes in the ASA</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Every agent service you might need requested inside the ASA (Self Assessment, Corporation Tax, PAYE, CIS, VAT and any ot">
+<label class="pill"><input type="radio" name="q-5-7" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-7" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-7" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">8</span><p>Backup account done: HMRC online services for agents account created, your agent codes enrolled and activated (activation codes come by post), and sign-in checked. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=53834c2748af49539b94a0c72f9db295">Backup: HMRC online services for agents</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Backup account done: HMRC online services for agents account created, your agent codes enrolled and activated (activatio">
+<label class="pill"><input type="radio" name="q-5-8" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-8" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-8" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">9</span><p>Client authorisation process ready: VAT and MTD for Income Tax through the ASA (links expire after 21 days); SA, CT and PAYE through the ASA first, otherwise the letter-code route (codes expire after about 30 days); paper 64-8 as the last resort. See <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=e672d96410384370903cfb372a43c848">Getting client authorisation</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Client authorisation process ready: VAT and MTD for Income Tax through the ASA (links expire after 21 days); SA, CT and ">
+<label class="pill"><input type="radio" name="q-5-9" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-9" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-9" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">10</span><p>Pending authorisation requests checked weekly, with expired links or codes re-requested.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Pending authorisation requests checked weekly, with expired links or codes re-requested.">
+<label class="pill"><input type="radio" name="q-5-10" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-10" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-10" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">11</span><p>Read <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=af6c8d51b71c4d1dadfd94e8f1fe392d">How long it takes: member timelines</a> and planned your client outreach around the wait.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Read How long it takes: member timelines and planned your client outreach around the wait.">
+<label class="pill"><input type="radio" name="q-5-11" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-11" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-11" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">12</span><p>Read <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=4f9fbec2e76a41d794dd9d0b6c6d37b6">Common snags</a>.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Read Common snags.">
+<label class="pill"><input type="radio" name="q-5-12" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-5-12" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-5-12" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="acsp-registration">
+<p class="phase-label">Step 6</p>
+<h2>ACSP Registration</h2>
+<p class="assigned">Skool: ACSP Registration</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Read <a href="https://www.skool.com/accountancy-accelerator-6530/classroom/643bdecb?md=9b86dae655c4489491cab8e2a211bfd2">Registering as an ACSP with Companies House</a> and decided whether to verify clients' IDs yourself as an ACSP, or ask new directors and PSCs to verify themselves free through GOV.UK One Login.<span class="note">For now you only need to be an ACSP to verify clients' IDs. All agents will need to be ACSPs to file at Companies House, but not before November 2027, with at least 6 months' notice.</span></p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Read Registering as an ACSP with Companies House and decided whether to verify clients&#x27; IDs yourself as an ACSP, or ask ">
+<label class="pill"><input type="radio" name="q-6-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>If registering: approved AML supervision with a membership number that matches your supervisor's records exactly, your own ID verified through GOV.UK One Login, and you are a director, partner or member (sole traders can register too).</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="If registering: approved AML supervision with a membership number that matches your supervisor&#x27;s records exactly, your o">
+<label class="pill"><input type="radio" name="q-6-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>Applied and paid the £63 fee by card (<a href="https://find-and-update.company-information.service.gov.uk/register-as-companies-house-authorised-agent">apply to register as an ACSP</a>), then added your staff as users. Never share your One Login.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Applied and paid the £63 fee by card (apply to register as an ACSP), then added your staff as users">
+<label class="pill"><input type="radio" name="q-6-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>Process ready for verifying new directors' and PSCs' ID: checked to the <a href="https://www.gov.uk/guidance/how-to-meet-companies-house-identity-verification-standard">Companies House identity verification standard</a>, then Companies House told through your ACSP account (<a href="https://www.gov.uk/guidance/tell-companies-house-you-have-verified-someones-identity">tell Companies House you&#x27;ve verified an ID</a>).</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Process ready for verifying new directors&#x27; and PSCs&#x27; ID: checked to the Companies House identity verification standard, ">
+<label class="pill"><input type="radio" name="q-6-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>You know to enter the person's personal code once per role: in the incorporation application, in a new director's appointment filing, and for a PSC through the <a href="https://www.gov.uk/guidance/provide-psc-verification">PSC verification link</a> within 14 days. Someone who is both director and PSC needs both.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="You know to enter the person&#x27;s personal code once per role: in the incorporation application, in a new director&#x27;s appoin">
+<label class="pill"><input type="radio" name="q-6-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">6</span><p>A record kept for every ID check you do (copies of the documents, the checks you completed and any failed attempts) for 7 years from the date of the check, plus a note of which roles each person's personal code has been entered for.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="A record kept for every ID check you do (copies of the documents, the checks you completed and any failed attempts) for ">
+<label class="pill"><input type="radio" name="q-6-6" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-6" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-6" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">7</span><p>Diary note to tell Companies House about any changes to your ACSP details within 14 days and to stay AML supervised.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Diary note to tell Companies House about any changes to your ACSP details within 14 days and to stay AML supervised.">
+<label class="pill"><input type="radio" name="q-6-7" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-6-7" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-6-7" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article><article class="box" id="also-set-up">
+<p class="phase-label">Step 7</p>
+<h2>Also from last year&#x27;s checklist</h2>
+<p class="assigned">Covered in later levels</p>
+<h3 class="points-h">Checklist points</h3>
+<div class="points">
+<div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">1</span><p>Engagement letter templates ready (Client Engager has templates, but do your own checks), tailored per service and covering scope, GDPR, AML, fees and termination; digital signing set up.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Engagement letter templates ready (Client Engager has templates, but do your own checks), tailored per service and cover">
+<label class="pill"><input type="radio" name="q-7-1" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-1" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-1" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">2</span><p>Core software chosen and set up: Xero, Client Engager and secure cloud file storage.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Core software chosen and set up: Xero, Client Engager and secure cloud file storage.">
+<label class="pill"><input type="radio" name="q-7-2" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-2" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-2" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">3</span><p>Professional email address on your own domain (for example hello@yourfirm.co.uk).</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Professional email address on your own domain (for example hello@yourfirm.co.uk).">
+<label class="pill"><input type="radio" name="q-7-3" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-3" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-3" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">4</span><p>Annual practice calendar with renewal dates: practising certificate, PII, ICO fee, AML supervision and CPD.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Annual practice calendar with renewal dates: practising certificate, PII, ICO fee, AML supervision and CPD.">
+<label class="pill"><input type="radio" name="q-7-4" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-4" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-4" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">5</span><p>Complaints procedure written, following your professional body's code of ethics.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="Complaints procedure written, following your professional body&#x27;s code of ethics.">
+<label class="pill"><input type="radio" name="q-7-5" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-5" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-5" value="na"><span>N/A</span></label>
+</fieldset>
+</div><div class="point">
+<div class="txt"><span class="print-box" aria-hidden="true"></span><span class="qnum">6</span><p>If you use subcontractors: AML checks and data sharing responsibilities agreed before they start.</p></div>
+<fieldset class="pills" role="radiogroup" aria-label="If you use subcontractors: AML checks and data sharing responsibilities agreed before they start.">
+<label class="pill"><input type="radio" name="q-7-6" value="yes"><span>Yes</span></label>
+<label class="pill"><input type="radio" name="q-7-6" value="no"><span>No</span></label>
+<label class="pill"><input type="radio" name="q-7-6" value="na"><span>N/A</span></label>
+</fieldset>
+</div>
+</div>
+</article>
+
+<div class="foot-row">
+<button class="clear" id="clear" type="button">Clear answers</button>
+</div>
+</section>
+</main>
+
+<footer class="slim"><div class="wrap">Accountancy Accelerator · Level 2 · Setting up · Checklist · Updated 30 November 2026<span class="print-only"> · Online version: accountancyaccelerator.com/setup-checklist/</span></div></footer>
+
+<script>
+(function(){
+var KEY="aa-setup-checklist-v1";
+function load(){
+  try{return JSON.parse(localStorage.getItem(KEY))||{}}
+  catch(e){return {}}
+}
+function save(state){
+  try{localStorage.setItem(KEY,JSON.stringify(state))}
+  catch(e){}
+}
+function apply(state){
+  document.querySelectorAll('.pills input[type=radio]').forEach(function(input){
+    input.checked=state[input.name]===input.value;
+  });
+}
+var state=load();
+apply(state);
+document.querySelector('.checks').addEventListener('change',function(e){
+  var input=e.target;
+  if(!input||input.type!=='radio')return;
+  state[input.name]=input.value;
+  save(state);
+});
+document.getElementById('clear').addEventListener('click',function(){
+  state={};
+  save(state);
+  document.querySelectorAll('.pills input[type=radio]').forEach(function(input){input.checked=false});
+});
+})();
+</script>
+
+</body>
+</html>
