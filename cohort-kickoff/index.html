@@ -243,6 +243,15 @@ section.alt .stage{background:var(--paper)}
 @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
 @media (max-width:760px){.reveals{grid-template-columns:1fr}.hires.two{grid-template-columns:1fr}}
 
+.wip-line{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.wip-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+.wip-dot{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.stage.wip{border-color:rgba(182,138,78,.55);background:linear-gradient(180deg,rgba(221,178,115,.10),transparent 60%),var(--paper)}
+.wip-tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13px}
 
 @media (max-width:760px){
@@ -507,12 +516,18 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 </g>
 <g text-anchor="end"><text x="58" y="226.5">£0</text><text x="58" y="206.1">£5k</text><text x="58" y="185.7">£10k</text><text x="58" y="165.3">£15k</text><text x="58" y="144.9">£20k</text><text x="58" y="124.5">£25k</text><text x="58" y="104.1">£30k</text><text x="58" y="83.7">£35k</text><text x="58" y="63.3">£40k</text><text x="58" y="42.9" fill="#DDB273">£40k+</text></g>
 <g stroke="#2A2A2C" stroke-dasharray="2 4"><line x1="330" x2="330" y1="30.0" y2="223.1"/><line x1="600" x2="600" y1="30.0" y2="223.1"/><line x1="870" x2="870" y1="30.0" y2="223.1"/></g>
-<g font-size="12" font-weight="600" text-anchor="middle" letter-spacing="1"><text class="sl" data-s="1" x="200" y="22.0">STAGE 1</text><text class="sl" data-s="2" x="465" y="22.0">STAGE 2</text><text class="sl" data-s="3" x="735" y="22.0">STAGE 3</text><text class="sl" data-s="4" x="1025" y="22.0">STAGE 4</text></g>
+<g font-size="12" font-weight="600" text-anchor="middle" letter-spacing="1"><text class="sl" data-s="1" x="200" y="22.0">STAGE 1</text><text class="sl" data-s="2" x="465" y="22.0">STAGE 2</text><text class="sl" data-s="3" x="735" y="22.0">STAGE 3</text><text class="sl" data-s="4" x="1025" y="22.0" fill="#DDB273" style="fill:#DDB273">STAGE 4 &#183; NOW</text></g>
 <text x="1180" y="246" text-anchor="end">Time &#8594;</text>
 </g>
-<path d="M70 223.1 C170 221.8 260 208.2 330 198.6 C420 186.4 520 160.6 600 141.5 C690 118.4 790 77.6 870 59.9 C960 46.3 1060 40.9 1165 39.5" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round"/>
-<g fill="#000" stroke="#DDB273" stroke-width="3"><circle class="pt" data-s="1" cx="330" cy="198.6" r="8"/><circle class="pt" data-s="2" cx="600" cy="141.5" r="8"/><circle class="pt" data-s="3" cx="870" cy="59.9" r="8"/><circle class="pt" data-s="4" cx="1165" cy="39.5" r="8"/></g>
-<g font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#F5F5F7"><text class="vl" data-s="1" x="342" y="215.0">£6k</text><text class="vl" data-s="2" x="612" y="157.8">£20k</text><text class="vl" data-s="3" x="856" y="51.8" text-anchor="end">£40k</text><text class="vl" data-s="4" x="1150" y="32.7" text-anchor="end">£80k</text></g>
+<defs><linearGradient id="wip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDB273" stop-opacity=".22"/><stop offset="1" stop-color="#DDB273" stop-opacity=".03"/></linearGradient></defs>
+<rect x="870" y="30" width="310" height="193.1" fill="url(#wip)"/>
+<line x1="870" x2="870" y1="30" y2="223.1" stroke="#DDB273" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+<g class="wip-pill"><rect x="955" y="184" width="140" height="28" rx="14" fill="#0A0A0A" stroke="#DDB273" stroke-width="1.5"/><circle class="wip-dot" cx="975" cy="198" r="5" fill="#DDB273"/><text x="1035" y="203" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#DDB273" letter-spacing="1.5">IN PROGRESS</text></g>
+<path d="M70 223.1 C170 221.8 260 208.2 330 198.6 C420 186.4 520 160.6 600 141.5 C690 118.4 790 77.6 870 59.9" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round"/>
+<path class="wip-line" d="M870 59.9 C960 46.3 1060 40.9 1165 39.5" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+<circle class="wip-ring" cx="1165" cy="39.5" r="8" fill="none" stroke="#DDB273" stroke-width="2"/>
+<g fill="#000" stroke="#DDB273" stroke-width="3"><circle class="pt" data-s="1" cx="330" cy="198.6" r="8"/><circle class="pt" data-s="2" cx="600" cy="141.5" r="8"/><circle class="pt" data-s="3" cx="870" cy="59.9" r="8"/><circle class="pt" data-s="4" cx="1165" cy="39.5" r="8" fill="#DDB273"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#F5F5F7"><text class="vl" data-s="1" x="342" y="215.0">£6k</text><text class="vl" data-s="2" x="612" y="157.8">£20k</text><text class="vl" data-s="3" x="856" y="51.8" text-anchor="end">£40k</text><text class="vl" data-s="4" x="1150" y="32.7" text-anchor="end" fill="#DDB273" style="fill:#DDB273">£80k</text></g>
 <g class="hits"><rect data-s="1" x="70" y="0.0" width="260" height="250"/><rect data-s="2" x="330" y="0.0" width="270" height="250"/><rect data-s="3" x="600" y="0.0" width="270" height="250"/><rect data-s="4" x="870" y="0.0" width="330" height="250"/></g>
 </svg>
 
@@ -545,8 +560,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <div><i style="background:var(--c-soc)"></i><span>Social media</span><b>20%</b></div>
 </div>
 </div>
-<div class="stage" data-s="4">
-<div class="top"><span class="bub">4</span><span class="rev">£40k to £80k</span></div>
+<div class="stage wip" data-s="4">
+<div class="top"><span class="bub">4</span><span class="rev">£40k to £80k</span><span class="wip-tag">In progress</span></div>
 <div class="bar"><i style="width:25%;background:var(--c-ref)"></i><i style="width:25%;background:var(--c-ads)"></i><i style="width:25%;background:var(--c-soc)"></i><i style="width:25%;background:var(--c-seo)"></i></div>
 <div class="mix">
 <div><i style="background:var(--c-ref)"></i><span>Referrals, networking and existing clients</span><b>25%</b></div>
@@ -638,7 +653,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <section id="lessons">
 <div class="wrap wide">
 <p class="eyebrow">06 &middot; Key lessons</p>
-<h2 class="h2s">What stood out from start to finish.</h2>
+<h2 class="h2s">Lessons which apply whether you are at 0 clients or 600 clients.</h2>
 
 <div class="deck" id="deck" tabindex="0">
 <div class="slides">
