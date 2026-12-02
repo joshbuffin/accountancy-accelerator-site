@@ -53,12 +53,6 @@ h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.01em;line-h
 .gold-t{color:var(--gold-soft)}
 .label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--slate)}
 
-/* hero agenda */
-.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:56px}
-.agenda a{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-top:4px solid var(--line);padding-top:16px;transition:border-color .2s}
-.agenda a:hover{border-top-color:var(--gold)}
-.agenda .n{font-size:13px;font-weight:600;color:var(--gold-soft);letter-spacing:.1em}
-.agenda .t{font-size:19px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--muted)}
 .pill b{color:var(--ink)}
@@ -252,6 +246,26 @@ section.alt .stage{background:var(--paper)}
 .stage.wip{border-color:rgba(182,138,78,.55);background:linear-gradient(180deg,rgba(221,178,115,.10),transparent 60%),var(--paper)}
 .wip-tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:4px 10px;white-space:nowrap}
 
+/* hero */
+.hero{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:56px 0}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 85% 20%,rgba(221,178,115,.20),transparent 70%),radial-gradient(45% 50% at 10% 100%,rgba(182,138,78,.14),transparent 70%);pointer-events:none}
+.glow::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 70% at 70% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 70% at 70% 30%,#000,transparent 75%)}
+.agenda-h{margin-top:clamp(40px,6vh,72px);color:var(--gold-soft)}
+.agenda{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:18px}
+.agenda-line{position:absolute;left:28px;right:calc((100% - 70px)/6 - 28px);top:28px;height:2px;background:var(--line);z-index:0}
+.agenda-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));animation:grow 1.6s .3s ease-out forwards}
+@keyframes grow{to{width:100%}}
+.agenda a{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;text-decoration:none;opacity:0;transform:translateY(14px);animation:rise .6s ease-out forwards;animation-delay:calc(.35s + var(--i)*.15s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.agenda .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#2A2116,#121212);border:1px solid rgba(221,178,115,.45);color:var(--gold-soft);box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .2s,background .2s,color .2s}
+.agenda .ico svg{width:26px;height:26px}
+.agenda a:hover .ico{transform:translateY(-4px);background:var(--gold);color:#0A0A0A}
+.agenda .n{font-size:13px;font-weight:600;color:var(--gold-soft);letter-spacing:.1em;margin-top:6px}
+.agenda .t{font-size:clamp(16px,1.4vw,19px);font-weight:700;line-height:1.25}
+@media (max-width:900px){.agenda{grid-template-columns:repeat(3,1fr);row-gap:28px}.agenda-line{display:none}}
+@media (max-width:520px){.agenda{grid-template-columns:repeat(2,1fr)}}
+
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13px}
 
 @media (max-width:760px){
@@ -277,7 +291,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <div class="navlinks"><a href="#schedule">Schedule</a><a href="#events">Events</a><a href="#shoutouts">Recognition</a><a href="#journey">My leads</a><a href="#restart">Starting again</a><a href="#lessons">Lessons</a></div></div></nav>
 
 <!-- 0. Welcome -->
-<section>
+<section class="hero">
+<div class="glow" aria-hidden="true"></div>
 <div class="wrap">
 <p class="eyebrow">Kick-off call &middot; Wednesday 02/12/2026 &middot; 6pm</p>
 <h1>Welcome to the new cohort.</h1>
@@ -287,13 +302,15 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <span class="pill"><b>Start</b> and <b>Scale</b> calls</span>
 <span class="pill">Kick-off <b>02/12/2026</b></span>
 </div>
+<p class="label agenda-h">Tonight's agenda</p>
 <div class="agenda">
-<a href="#schedule"><span class="n">01</span><span class="t">The schedule</span></a>
-<a href="#events"><span class="n">02</span><span class="t">Events</span></a>
-<a href="#shoutouts"><span class="n">03</span><span class="t">Special recognition</span></a>
-<a href="#journey"><span class="n">04</span><span class="t">Where my leads came from</span></a>
-<a href="#restart"><span class="n">05</span><span class="t">If I started again</span></a>
-<a href="#lessons"><span class="n">06</span><span class="t">Key lessons</span></a>
+<div class="agenda-line" aria-hidden="true"><i></i></div>
+<a href="#schedule" style="--i:0"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M11 3v6M21 3v6"/><rect x="9" y="16" width="5" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span><span class="n">01</span><span class="t">The schedule</span></a>
+<a href="#events" style="--i:1"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 27 L12 11 L18 20 L22 15 L30 27 Z"/><path d="M10 14.5 L12 11 L14 14.5"/><circle cx="24" cy="7" r="3"/></svg></span><span class="n">02</span><span class="t">Events</span></a>
+<a href="#shoutouts" style="--i:2"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 L19.8 11.6 L29 12.4 L22 18.6 L24.2 27.6 L16 22.8 L7.8 27.6 L10 18.6 L3 12.4 L12.2 11.6 Z"/></svg></span><span class="n">03</span><span class="t">Special recognition</span></a>
+<a href="#journey" style="--i:3"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28 H28"/><path d="M5 23 C10 22 13 18 16 15 S23 7 28 5"/><circle cx="16" cy="15" r="2.2" fill="currentColor"/></svg></span><span class="n">04</span><span class="t">Where my leads came from</span></a>
+<a href="#restart" style="--i:4"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16 A10 10 0 1 1 22.5 8.4"/><path d="M23 3 L23 9 L17 9"/></svg></span><span class="n">05</span><span class="t">If I started again</span></a>
+<a href="#lessons" style="--i:5"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21 C7.5 18.5 6 15.5 6 12.5 A10 10 0 0 1 26 12.5 C26 15.5 24.5 18.5 21 21 Z"/><path d="M12 25h8M13 29h6"/></svg></span><span class="n">06</span><span class="t">Key lessons</span></a>
 </div>
 </div>
 </section>
