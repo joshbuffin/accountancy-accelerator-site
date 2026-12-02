@@ -221,6 +221,28 @@ section.alt .stage{background:var(--paper)}
 .flag{opacity:0;transition:opacity .4s 1.9s}.slide.on .flag{opacity:1}
 @media (max-width:760px){.sl-text{grid-template-columns:1fr;gap:6px}.count{display:none}.ev span{display:block;margin:0}}
 
+/* reveal */
+.reveals{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:48px}
+.hires.two{grid-template-columns:1fr 1fr;margin-top:14px}
+.hires.one{grid-template-columns:1fr;margin-top:14px}
+.rv{position:relative;border-radius:var(--radius)}
+.rv-in{transition:filter .9s ease,opacity .9s ease,transform .9s ease}
+.rv:not(.open) .rv-in{filter:blur(22px) saturate(.4);opacity:.55;transform:scale(.97);pointer-events:none;user-select:none}
+.rv-btn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,10,10,.35);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--ink);cursor:pointer;font-family:inherit;transition:opacity .5s,border-color .2s,background .2s}
+.rv-btn .q{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:700;background:var(--card2);border:2px solid var(--line);color:var(--slate);transition:all .2s}
+.rv-btn b{font-size:18px}
+.rv-btn small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.rv.next .rv-btn{border-color:var(--gold)}
+.rv.next .rv-btn .q{border-color:var(--gold);color:var(--gold-soft);animation:pulse 1.8s infinite}
+.rv.next .rv-btn:hover{background:rgba(182,138,78,.12)}
+.rv:not(.next):not(.open) .rv-btn{cursor:default}
+.rv:not(.next):not(.open) .rv-btn b{color:var(--slate)}
+.rv.open .rv-btn{opacity:0;pointer-events:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(221,178,115,.45)}50%{box-shadow:0 0 0 14px rgba(221,178,115,0)}}
+.confetti{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:5;animation:fall 1.4s ease-out forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media (max-width:760px){.reveals{grid-template-columns:1fr}.hires.two{grid-template-columns:1fr}}
+
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13px}
 
 @media (max-width:760px){
@@ -421,17 +443,35 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <div class="wrap">
 <p class="eyebrow">03 &middot; Special recognition</p>
 <h2>Special recognition.</h2>
-<p class="lead">Before we get into it, a few people who deserve recognising.</p>
+<p class="lead">Before we get into it, a few people who deserve recognising. Click to find out who.</p>
 
-<p class="label" style="margin-top:56px">First UK hires</p>
-<div class="hires" style="margin-top:20px">
+<div class="reveals">
+<div class="rv" data-r="0">
+<div class="rv-in">
+<p class="label">First UK hires</p>
+<div class="hires two">
 <div class="hire"><img class="av" src="img/matt.jpg" alt="Matt"><h3>Matt</h3><p>First UK hire, pending everything going through.</p></div>
 <div class="hire"><img class="av" src="img/aiden.jpg" alt="Aiden"><h3>Aiden</h3><p>First UK hire, pending everything going through.</p></div>
+</div>
+</div>
+<button type="button" class="rv-btn"><span class="q">?</span><b>Click to reveal</b><small>Recognition 1 of 3</small></button>
+</div>
+
+<div class="rv" data-r="1">
+<div class="rv-in">
+<p class="label">First UK hire</p>
+<div class="hires one">
 <div class="hire"><img class="av" src="img/barnaby.jpg" alt="Barnaby"><h3>Barnaby</h3><p>First UK hire, pending everything going through.</p></div>
 </div>
-<p class="note" style="margin-top:20px;color:var(--muted);font-size:17px">Your first UK hire is the step that starts getting you out of the day-to-day. Huge milestone.</p>
+</div>
+<button type="button" class="rv-btn"><span class="q">?</span><b>Click to reveal</b><small>Recognition 2 of 3</small></button>
+</div>
+</div>
+<p class="note" style="margin-top:20px;color:var(--muted);font-size:17px">A first UK hire is the step that starts getting you out of the day-to-day. Huge milestone.</p>
 
-<div class="star">
+<div class="rv" data-r="2" style="margin-top:28px">
+<div class="rv-in">
+<div class="star" style="margin-top:0">
 <div>
 <span class="tag g">Absolutely smashing it</span>
 <div class="who"><img src="img/iqan.jpg" alt="Iqan"><h3>Iqan</h3></div>
@@ -444,6 +484,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-s
 <span class="sub">a month</span>
 <div class="timeline-mini"><span>September</span><i></i><span style="color:var(--gold-soft)">Now</span></div>
 </div>
+</div>
+</div>
+<button type="button" class="rv-btn"><span class="q">?</span><b>Click to reveal</b><small>Recognition 3 of 3</small></button>
 </div>
 </div>
 </section>
@@ -735,6 +778,29 @@ document.querySelectorAll('[data-chart]').forEach(function(box){
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){go(i);io.disconnect()}},{threshold:.4});
   io.observe(deck);
   go(0);slides[0].classList.remove('on');
+})();
+</script>
+<script>
+(function(){
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  function mark(){var n=rvs.find(function(r){return !r.classList.contains('open')});rvs.forEach(function(r){r.classList.toggle('next',r===n)})}
+  function burst(el){
+    var cols=['#DDB273','#B68A4E','#F5F5F7','#8FB8DE','#C792EA','#7FD1AE'];
+    for(var k=0;k<48;k++){var c=document.createElement('span');c.className='confetti';
+      c.style.left=(el.offsetWidth/2)+'px';c.style.top=(el.offsetHeight/2)+'px';
+      c.style.background=cols[k%cols.length];
+      var a=Math.random()*Math.PI*2,d=120+Math.random()*260;
+      c.style.setProperty('--dx',Math.cos(a)*d+'px');c.style.setProperty('--dy',(Math.sin(a)*d+120)+'px');
+      c.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      el.appendChild(c);setTimeout(function(x){return function(){x.remove()}}(c),1500)}
+  }
+  rvs.forEach(function(r){
+    r.querySelector('.rv-btn').addEventListener('click',function(){
+      if(!r.classList.contains('next'))return;
+      r.classList.add('open');burst(r);mark();
+    });
+  });
+  mark();
 })();
 </script>
 </body>
