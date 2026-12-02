@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cohort Kick-off - Accountancy Accelerator</title>
+<meta name="description" content="Kick-off call for the new six-month Accountancy Accelerator cohort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#000000;
+  --card:#121212;
+  --card2:#1A1A1C;
+  --ink:#F5F5F7;
+  --muted:#A1A1A6;
+  --slate:#86868B;
+  --line:#2A2A2C;
+  --gold:#B68A4E;
+  --gold-soft:#DDB273;
+  --radius:22px;
+  --container:1140px;
+  /* channel colours */
+  --c-net:#DDB273;
+  --c-ref:#8FB8DE;
+  --c-soc:#C792EA;
+  --c-ads:#7FD1AE;
+  --c-seo:#E58F8F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:16px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.18em;text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;gap:18px;font-size:13px;color:var(--slate);overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{text-decoration:none;white-space:nowrap}
+.navlinks a:hover{color:var(--ink)}
+section{padding:clamp(72px,11vw,140px) 0}
+section.alt{background:var(--card)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:20px}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(44px,8vw,96px)}
+h2{font-size:clamp(34px,5.4vw,64px)}
+h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.lead{font-size:clamp(18px,2.1vw,24px);color:var(--muted);max-width:760px;margin-top:24px}
+.gold-t{color:var(--gold-soft)}
+.label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--slate)}
+
+/* hero agenda */
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:56px}
+.agenda a{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-top:4px solid var(--line);padding-top:16px;transition:border-color .2s}
+.agenda a:hover{border-top-color:var(--gold)}
+.agenda .n{font-size:13px;font-weight:600;color:var(--gold-soft);letter-spacing:.1em}
+.agenda .t{font-size:19px;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--muted)}
+.pill b{color:var(--ink)}
+
+/* calendar */
+.cal{margin-top:56px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper)}
+.cal-head,.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-head div{padding:14px 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--line)}
+.cal-week{position:relative}
+.cal-week + .cal-week{border-top:1px solid var(--line)}
+.day{min-height:118px;padding:10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px;position:relative}
+.day:first-child{border-left:0}
+.day .d{font-size:15px;font-weight:600;color:var(--muted)}
+.day .d small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-left:6px}
+.day.past .d{color:#4A4A4E}
+.day.wkend{background:#070707}
+.ev{border-radius:10px;padding:7px 9px;font-size:13px;line-height:1.3;font-weight:600}
+.ev span{display:block;font-weight:500;font-size:12px;opacity:.85}
+.ev.scale{background:var(--gold);color:#0A0A0A}
+.ev.start{background:var(--c-ref);color:#0A0A0A}
+.ev.all{background:var(--ink);color:#0A0A0A}
+.ev.today{background:transparent;border:1.5px solid var(--gold-soft);color:var(--gold-soft)}
+.ev.tbc{background:transparent;border:1.5px dashed var(--ink);color:var(--ink)}
+.ev.tbc.ghost{border-color:var(--slate);color:var(--slate)}
+.hol{font-size:12px;font-weight:600;color:#E58F8F;display:flex;align-items:center;gap:6px}
+.hol::before{content:"";width:7px;height:7px;border-radius:50%;background:#E58F8F;flex:0 0 auto}
+.cal-week.away .day{background:repeating-linear-gradient(135deg,#0B0B0B 0 10px,#111 10px 20px)}
+.away-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:15px;font-weight:600;white-space:nowrap;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.callist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:48px}
+.callist .c{border-left:3px solid var(--gold);padding-left:18px}
+.callist .c b{display:block;font-size:18px}
+.callist .c span{color:var(--muted);font-size:15px}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:56px}
+.evcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+section.alt .evcard{background:var(--paper)}
+.evcard .art{height:180px;position:relative;overflow:hidden}
+.evcard .body{padding:32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.evcard p{color:var(--muted);font-size:17px}
+.evcard.trip{border-color:var(--gold)}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.tag.g{border-color:var(--gold);color:var(--gold-soft)}
+.dayplan{display:flex;flex-direction:column;gap:0;margin-top:6px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dayplan div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 16px;font-size:16px}
+.dayplan div + div{border-top:1px solid var(--line)}
+.dayplan b{color:var(--gold-soft);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+.dayplan span{color:var(--ink)}
+.ask{margin-top:auto;background:var(--card2);border-radius:14px;padding:16px 18px;font-size:16px;color:var(--ink)}
+
+/* charts */
+.chartbox{margin-top:56px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 20px 20px}
+section:not(.alt) .chartbox{background:var(--card)}
+.chartbox svg{width:100%;max-width:860px;margin:0 auto;height:auto;display:block}
+.chartbox .cap{font-size:14px;color:var(--slate);margin:0 8px 8px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
+section.alt .stage{background:var(--paper)}
+.stage .top{display:flex;align-items:center;gap:12px}
+.stage .bub{width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0A0A0A;font-weight:700;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.stage .rev{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.stage .note{font-size:14px;color:var(--slate);margin-top:-6px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden;gap:2px}
+.bar i{display:block;height:100%}
+.mix{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.mix div{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:start}
+.mix div i{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.mix div em{font-style:normal;color:var(--muted)}
+.mix div b{font-variant-numeric:tabular-nums}
+.chlegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:var(--muted)}
+.chlegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+/* lessons */
+.lessons{display:flex;flex-direction:column;margin-top:56px}
+.lesson{display:grid;grid-template-columns:clamp(56px,9vw,120px) 1fr;gap:24px;padding:36px 0;border-top:1px solid var(--line)}
+.lesson:last-child{border-bottom:1px solid var(--line)}
+.lesson .n{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.04em;color:var(--gold-soft);line-height:1}
+.lesson h3{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.025em;line-height:1.15}
+.lesson p{color:var(--muted);font-size:clamp(17px,1.9vw,20px);margin-top:12px;max-width:760px}
+.lesson q{display:block;margin-top:14px;font-size:clamp(18px,2vw,22px);color:var(--ink);font-style:italic}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13px}
+
+@media (max-width:760px){
+  .navlinks{display:none}
+  .day{min-height:86px;padding:6px 4px;gap:4px}
+  .day .d{font-size:13px}
+  .day .d small{display:block;margin:0;font-size:9px}
+  .cal-head div{padding:10px 4px;font-size:10px;letter-spacing:.06em;text-align:center}
+  .ev{font-size:10px;padding:4px 5px;border-radius:7px}
+  .ev span{font-size:9px}
+  .hol{font-size:9px;gap:3px;line-height:1.2}
+  .hol::before{width:5px;height:5px}
+  .away-tag{font-size:12px;padding:7px 12px}
+  .evcard .body,.stage{padding:22px}
+  .chartbox{padding:18px 8px 12px}
+  .dayplan div{grid-template-columns:82px 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="brand" href="/">ACCOUNTANCY ACCELERATOR</a>
+<div class="navlinks"><a href="#schedule">Schedule</a><a href="#events">Events</a><a href="#journey">My leads</a><a href="#restart">Starting again</a><a href="#lessons">Lessons</a></div></div></nav>
+
+<!-- 0. Welcome -->
+<section>
+<div class="wrap">
+<p class="eyebrow">Kick-off call &middot; Wednesday 02/12/2026 &middot; 6pm</p>
+<h1>Welcome to<br>the new cohort.</h1>
+<p class="lead">Six months, one group, one goal: grow your firm. Tonight we set out how the next few weeks look, what is coming up, and how I would get leads if I started my firm again today.</p>
+<div class="facts">
+<span class="pill"><b>6 months</b> together</span>
+<span class="pill"><b>Start</b> and <b>Scale</b> calls</span>
+<span class="pill">Kick-off <b>02/12/2026</b></span>
+</div>
+<div class="agenda">
+<a href="#schedule"><span class="n">01</span><span class="t">The schedule</span></a>
+<a href="#events"><span class="n">02</span><span class="t">Events</span></a>
+<a href="#journey"><span class="n">03</span><span class="t">Where my leads came from</span></a>
+<a href="#restart"><span class="n">04</span><span class="t">If I started again</span></a>
+<a href="#lessons"><span class="n">05</span><span class="t">Key lessons</span></a>
+</div>
+</div>
+</section>
+
+<!-- 1. Schedule -->
+<section class="alt" id="schedule">
+<div class="wrap">
+<p class="eyebrow">01 &middot; The schedule</p>
+<h2>Your calls up to<br>the new year.</h2>
+<p class="lead">Every group call is on a Wednesday, apart from New Year's Day. Scale calls are at 12pm and Start calls at 6pm.</p>
+
+<div class="cal" role="table" aria-label="Call calendar, December 2026 to January 2027">
+<div class="cal-head" role="row"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+
+<div class="cal-week">
+<div class="day past"><span class="d">30<small>Nov</small></span></div>
+<div class="day"><span class="d">1<small>Dec</small></span></div>
+<div class="day"><span class="d">2</span><div class="ev today">Kick-off<span>6pm &middot; today</span></div></div>
+<div class="day"><span class="d">3</span></div>
+<div class="day"><span class="d">4</span></div>
+<div class="day wkend"><span class="d">5</span></div>
+<div class="day wkend"><span class="d">6</span></div>
+</div>
+
+<div class="cal-week">
+<div class="day"><span class="d">7</span></div>
+<div class="day"><span class="d">8</span></div>
+<div class="day"><span class="d">9</span><div class="ev scale">Scale call<span>12pm</span></div></div>
+<div class="day"><span class="d">10</span></div>
+<div class="day"><span class="d">11</span></div>
+<div class="day wkend"><span class="d">12</span></div>
+<div class="day wkend"><span class="d">13</span></div>
+</div>
+
+<div class="cal-week">
+<div class="day"><span class="d">14</span></div>
+<div class="day"><span class="d">15</span></div>
+<div class="day"><span class="d">16</span><div class="ev start">Start call<span>6pm</span></div></div>
+<div class="day"><span class="d">17</span></div>
+<div class="day"><span class="d">18</span></div>
+<div class="day wkend"><span class="d">19</span></div>
+<div class="day wkend"><span class="d">20</span></div>
+</div>
+
+<div class="cal-week">
+<div class="day"><span class="d">21</span></div>
+<div class="day"><span class="d">22</span></div>
+<div class="day"><span class="d">23</span><div class="ev tbc">Everyone<span>12pm &middot; TBC</span></div></div>
+<div class="day"><span class="d">24</span><span class="hol">Christmas Eve</span></div>
+<div class="day"><span class="d">25</span><span class="hol">Christmas Day</span></div>
+<div class="day wkend"><span class="d">26</span></div>
+<div class="day wkend"><span class="d">27</span></div>
+</div>
+
+<div class="cal-week">
+<div class="day"><span class="d">28</span><div class="ev tbc ghost">Or here?<span>12pm &middot; TBC</span></div></div>
+<div class="day"><span class="d">29</span></div>
+<div class="day"><span class="d">30</span></div>
+<div class="day"><span class="d">31</span><span class="hol">New Year's Eve</span></div>
+<div class="day"><span class="d">1<small>Jan</small></span><div class="ev all">New Year kick-off<span>Everyone</span></div></div>
+<div class="day wkend"><span class="d">2</span></div>
+<div class="day wkend"><span class="d">3</span></div>
+</div>
+
+<div class="cal-week away">
+<div class="day"><span class="d">4</span></div>
+<div class="day"><span class="d">5</span></div>
+<div class="day"><span class="d">6</span></div>
+<div class="day"><span class="d">7</span></div>
+<div class="day"><span class="d">8</span></div>
+<div class="day wkend"><span class="d">9</span></div>
+<div class="day wkend"><span class="d">10</span></div>
+<span class="away-tag">No call: Josh is away with family &#9786;</span>
+</div>
+</div>
+
+<div class="legend">
+<span><i style="background:var(--gold)"></i>Scale call</span>
+<span><i style="background:var(--c-ref)"></i>Start call</span>
+<span><i style="background:var(--ink)"></i>Everyone</span>
+<span><i style="border:1.5px dashed var(--ink)"></i>Date to be confirmed</span>
+<span><i style="background:#E58F8F;border-radius:50%"></i>Holidays</span>
+</div>
+
+<div class="callist">
+<div class="c"><b>Wed 09/12 &middot; 12pm</b><span>Scale call</span></div>
+<div class="c"><b>Wed 16/12 &middot; 6pm</b><span>Start call</span></div>
+<div class="c"><b>23/12 or 28/12 &middot; 12pm</b><span>Call for everyone, date to be confirmed</span></div>
+<div class="c"><b>Fri 01/01/2027</b><span>New Year kick-off call for everyone</span></div>
+<div class="c"><b>W/C 04/01/2027</b><span>No call. Josh is away with family</span></div>
+</div>
+</div>
+</section>
+
+<!-- 2. Events -->
+<section id="events">
+<div class="wrap">
+<p class="eyebrow">02 &middot; Events</p>
+<h2>Getting together<br>in person.</h2>
+<p class="lead">Two things in the pipeline for 2027. Your feedback shapes both.</p>
+
+<div class="events">
+<div class="evcard">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+<rect width="600" height="180" fill="#151515"/>
+<g fill="#222">
+<rect x="40" y="70" width="90" height="110" rx="4"/><rect x="150" y="40" width="70" height="140" rx="4"/><rect x="240" y="90" width="110" height="90" rx="4"/><rect x="370" y="55" width="80" height="125" rx="4"/><rect x="470" y="85" width="100" height="95" rx="4"/>
+</g>
+<g fill="#DDB273" opacity=".55">
+<rect x="58" y="88" width="14" height="10"/><rect x="92" y="88" width="14" height="10"/><rect x="58" y="112" width="14" height="10"/><rect x="166" y="58" width="12" height="9"/><rect x="192" y="80" width="12" height="9"/><rect x="262" y="108" width="16" height="10"/><rect x="310" y="128" width="16" height="10"/><rect x="388" y="74" width="12" height="9"/><rect x="420" y="100" width="12" height="9"/><rect x="490" y="104" width="14" height="10"/><rect x="530" y="128" width="14" height="10"/>
+</g>
+<g fill="#DDB273"><circle cx="250" cy="170" r="9"/><circle cx="280" cy="166" r="9"/><circle cx="310" cy="170" r="9"/><circle cx="340" cy="166" r="9"/></g>
+</svg>
+</div>
+<div class="body">
+<span class="tag">March 2027 &middot; TBC</span>
+<h3>In-person event</h3>
+<p>We are looking at hosting an in-person event in March. A chance to meet the rest of the group properly, away from the screen.</p>
+<p>Date and venue to follow. I will keep you posted.</p>
+</div>
+</div>
+
+<div class="evcard trip">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1F12"/><stop offset="1" stop-color="#121212"/></linearGradient></defs>
+<rect width="600" height="180" fill="url(#sky)"/>
+<circle cx="470" cy="52" r="22" fill="#DDB273" opacity=".85"/>
+<path d="M0 180 L120 70 L190 130 L290 40 L380 120 L450 80 L600 170 L600 180 Z" fill="#2B2B2D"/>
+<path d="M270 58 L290 40 L310 58 L298 54 L290 62 L282 54 Z" fill="#E5E4E2" opacity=".8"/>
+<path d="M105 84 L120 70 L135 84 L126 81 L120 87 L114 81 Z" fill="#E5E4E2" opacity=".7"/>
+<path d="M0 180 L80 130 L170 160 L260 120 L360 165 L470 130 L600 175 L600 180 Z" fill="#1B1B1D"/>
+<g transform="translate(300 128)"><path d="M0 22 L22 4 L44 22 Z" fill="#B68A4E"/><rect x="6" y="22" width="32" height="22" fill="#B68A4E"/><rect x="18" y="30" width="8" height="14" fill="#2A1F12"/><rect x="30" y="26" width="6" height="6" fill="#FFE2A8"/></g>
+<path d="M200 180 C230 160 250 165 280 150 S330 140 300 128" stroke="#DDB273" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".7"/>
+</svg>
+</div>
+<div class="body">
+<span class="tag g">Idea &middot; your feedback wanted</span>
+<h3>Multi-day trip</h3>
+<p>A small group of 4 to 8 of us, away somewhere in the mountains. A lodge, hiking, a spa. We spend half of each day working on our firms together and the other half doing activities.</p>
+<div class="dayplan">
+<div><b>Morning</b><span>Work on the business together</span></div>
+<div><b>Afternoon</b><span>Hiking, spa, getting outside</span></div>
+<div><b>Evening</b><span>Dinner together, see what happens</span></div>
+</div>
+<p style="font-size:15px">Paid for separately from the programme. It only happens if there is interest.</p>
+<div class="ask"><b>Would you come?</b> I would love your feedback. Tell me on the call or message me afterwards.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. My lead journey -->
+<section class="alt" id="journey">
+<div class="wrap">
+<p class="eyebrow">03 &middot; Lead generation cheat sheet</p>
+<h2>Where my leads<br>actually came from.</h2>
+<p class="lead">My own practice, from £0 to £80k a month. The channels changed at every stage.</p>
+
+<div class="chartbox">
+<p class="cap">Monthly revenue over time</p>
+<svg viewBox="0 0 640 420" role="img" aria-label="Revenue climbing from £0 to over £40k a month across four stages">
+<g font-family="Inter,Arial,sans-serif" font-size="13" fill="#86868B">
+<!-- grid: y=380 is 0, step 34 per £5k, 40+ at y=74 -->
+<g stroke="#2A2A2C" stroke-width="1">
+<line x1="56" x2="624" y1="380" y2="380"/><line x1="56" x2="624" y1="346" y2="346"/><line x1="56" x2="624" y1="312" y2="312"/><line x1="56" x2="624" y1="278" y2="278"/><line x1="56" x2="624" y1="244" y2="244"/><line x1="56" x2="624" y1="210" y2="210"/><line x1="56" x2="624" y1="176" y2="176"/><line x1="56" x2="624" y1="142" y2="142"/><line x1="56" x2="624" y1="108" y2="108"/><line x1="56" x2="624" y1="74" y2="74" stroke-dasharray="3 5"/>
+</g>
+<g text-anchor="end"><text x="46" y="384">£0</text><text x="46" y="350">£5k</text><text x="46" y="316">£10k</text><text x="46" y="282">£15k</text><text x="46" y="248">£20k</text><text x="46" y="214">£25k</text><text x="46" y="180">£30k</text><text x="46" y="146">£35k</text><text x="46" y="112">£40k</text><text x="46" y="78" fill="#DDB273">£40k+</text></g>
+<!-- stage bands -->
+<g fill="#F5F5F7" opacity=".03"><rect x="56" y="40" width="130" height="340"/><rect x="320" y="40" width="140" height="340"/></g>
+<g stroke="#2A2A2C" stroke-dasharray="2 4"><line x1="186" x2="186" y1="40" y2="380"/><line x1="320" x2="320" y1="40" y2="380"/><line x1="460" x2="460" y1="40" y2="380"/></g>
+<g font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle" letter-spacing="1"><text x="121" y="32">STAGE 1</text><text x="253" y="32">STAGE 2</text><text x="390" y="32">STAGE 3</text><text x="542" y="32">STAGE 4</text></g>
+<text x="624" y="406" text-anchor="end">Time &#8594;</text>
+</g>
+<!-- line: 6k=339.2, 20k=244, 40k=108 -->
+<path d="M56 380 C110 378 150 352 186 339 C230 323 280 272 320 244 C370 210 420 140 460 108 C510 86 560 78 612 74" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round"/>
+<g fill="#000" stroke="#DDB273" stroke-width="3"><circle cx="186" cy="339" r="7"/><circle cx="320" cy="244" r="7"/><circle cx="460" cy="108" r="7"/><circle cx="612" cy="74" r="7"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#F5F5F7"><text x="194" y="362">£6k</text><text x="328" y="268">£20k</text><text x="436" y="96" text-anchor="end">£40k</text><text x="604" y="62" text-anchor="end">£80k</text></g>
+</svg>
+</div>
+
+<div class="stages">
+<div class="stage">
+<div class="top"><span class="bub">1</span><span class="rev">£0 to £6k</span></div>
+<div class="bar"><i style="width:100%;background:repeating-linear-gradient(90deg,var(--c-net) 0 18px,var(--c-ref) 18px 30px)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-net)"></i><span>Door to door</span><em></em></div>
+<div><i style="background:var(--c-net)"></i><span>BNI</span><em></em></div>
+<div><i style="background:var(--c-ref)"></i><span>Referrals</span><em></em></div>
+</div>
+<p class="note">All offline, all face to face. No split tracked at this stage.</p>
+</div>
+<div class="stage">
+<div class="top"><span class="bub">2</span><span class="rev">£6k to £20k</span></div>
+<div class="bar"><i style="width:50%;background:var(--c-soc)"></i><i style="width:30%;background:var(--c-net)"></i><i style="width:20%;background:var(--c-ref)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-soc)"></i><span>Instagram and TikTok</span><b>50%</b></div>
+<div><i style="background:var(--c-net)"></i><span>Networking</span><b>30%</b></div>
+<div><i style="background:var(--c-ref)"></i><span>Referrals and other</span><b>20%</b></div>
+</div>
+</div>
+<div class="stage">
+<div class="top"><span class="bub">3</span><span class="rev">£20k to £40k</span></div>
+<div class="bar"><i style="width:28%;background:var(--c-net)"></i><i style="width:27%;background:var(--c-ref)"></i><i style="width:25%;background:var(--c-ads)"></i><i style="width:20%;background:var(--c-soc)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-net)"></i><span>My own network</span><b>28%</b></div>
+<div><i style="background:var(--c-ref)"></i><span>Referral partners</span><b>27%</b></div>
+<div><i style="background:var(--c-ads)"></i><span>Ads</span><b>25%</b></div>
+<div><i style="background:var(--c-soc)"></i><span>Social media</span><b>20%</b></div>
+</div>
+</div>
+<div class="stage">
+<div class="top"><span class="bub">4</span><span class="rev">£40k to £80k</span></div>
+<div class="bar"><i style="width:25%;background:var(--c-ref)"></i><i style="width:25%;background:var(--c-ads)"></i><i style="width:25%;background:var(--c-soc)"></i><i style="width:25%;background:var(--c-seo)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-ref)"></i><span>Referrals, networking and existing clients</span><b>25%</b></div>
+<div><i style="background:var(--c-ads)"></i><span>Meta ads</span><b>25%</b></div>
+<div><i style="background:var(--c-soc)"></i><span>YouTube and Instagram</span><b>25%</b></div>
+<div><i style="background:var(--c-seo)"></i><span>LinkedIn, SEO and email marketing</span><b>25%</b></div>
+</div>
+</div>
+</div>
+<div class="chlegend">
+<span><i style="background:var(--c-net)"></i>Networking and in person</span>
+<span><i style="background:var(--c-ref)"></i>Referrals</span>
+<span><i style="background:var(--c-soc)"></i>Social media</span>
+<span><i style="background:var(--c-ads)"></i>Paid ads</span>
+<span><i style="background:var(--c-seo)"></i>LinkedIn, SEO and email</span>
+</div>
+</div>
+</section>
+
+<!-- 4. If I started again -->
+<section id="restart">
+<div class="wrap">
+<p class="eyebrow">04 &middot; If I started again</p>
+<h2>How I would do it<br>from scratch today.</h2>
+<p class="lead">Same goal, a different route. This is what I now recommend, and it works even if you are still in a 9 to 5 and cannot post publicly yet.</p>
+
+<div class="chartbox">
+<p class="cap">Monthly revenue over time</p>
+<svg viewBox="0 0 640 420" role="img" aria-label="Recommended route from £0 to over £20k a month across three stages">
+<g font-family="Inter,Arial,sans-serif" font-size="13" fill="#86868B">
+<g stroke="#2A2A2C" stroke-width="1">
+<line x1="56" x2="624" y1="380" y2="380"/><line x1="56" x2="624" y1="346" y2="346"/><line x1="56" x2="624" y1="312" y2="312"/><line x1="56" x2="624" y1="278" y2="278"/><line x1="56" x2="624" y1="244" y2="244"/><line x1="56" x2="624" y1="210" y2="210"/><line x1="56" x2="624" y1="176" y2="176"/><line x1="56" x2="624" y1="142" y2="142"/><line x1="56" x2="624" y1="108" y2="108"/><line x1="56" x2="624" y1="74" y2="74" stroke-dasharray="3 5"/>
+</g>
+<g text-anchor="end"><text x="46" y="384">£0</text><text x="46" y="350">£5k</text><text x="46" y="316">£10k</text><text x="46" y="282">£15k</text><text x="46" y="248">£20k</text><text x="46" y="214">£25k</text><text x="46" y="180">£30k</text><text x="46" y="146">£35k</text><text x="46" y="112">£40k</text><text x="46" y="78" fill="#DDB273">£40k+</text></g>
+<g fill="#F5F5F7" opacity=".03"><rect x="56" y="40" width="160" height="340"/><rect x="390" y="40" width="234" height="340"/></g>
+<g stroke="#2A2A2C" stroke-dasharray="2 4"><line x1="216" x2="216" y1="40" y2="380"/><line x1="390" x2="390" y1="40" y2="380"/></g>
+<g font-size="12" font-weight="600" fill="#A1A1A6" text-anchor="middle" letter-spacing="1"><text x="136" y="32">STAGE 1</text><text x="303" y="32">STAGE 2</text><text x="507" y="32">STAGE 3</text></g>
+<text x="624" y="406" text-anchor="end">Time &#8594;</text>
+</g>
+<path d="M56 380 C120 378 180 352 216 339 C270 320 340 270 390 244 C450 210 540 120 612 74" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round"/>
+<g fill="#000" stroke="#DDB273" stroke-width="3"><circle cx="216" cy="339" r="7"/><circle cx="390" cy="244" r="7"/></g>
+<path d="M600 70 L614 72 L606 84" fill="none" stroke="#DDB273" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#F5F5F7"><text x="224" y="362">£6k</text><text x="398" y="268">£20k</text><text x="590" y="62" text-anchor="end">Keep scaling</text></g>
+</svg>
+</div>
+
+<div class="stages">
+<div class="stage">
+<div class="top"><span class="bub">1</span><span class="rev">£0 to £6k</span></div>
+<p class="note">Assuming you are still in a 9 to 5 and cannot post publicly.</p>
+<div class="bar"><i style="width:50%;background:var(--c-net)"></i><i style="width:50%;background:var(--c-ref)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-net)"></i><span>Networking<br><em>Run clubs, padel, working from David Lloyd, networking events, talks</em></span><b>50%</b></div>
+<div><i style="background:var(--c-ref)"></i><span>Referral partners<br><em>Actively become a referral partner for the people you meet, and go out and find them with free resources</em></span><b>50%</b></div>
+</div>
+</div>
+<div class="stage">
+<div class="top"><span class="bub">2</span><span class="rev">£6k to £20k</span></div>
+<div class="bar"><i style="width:33.4%;background:var(--c-ads)"></i><i style="width:33.3%;background:var(--c-soc)"></i><i style="width:33.3%;background:var(--c-net)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-ads)"></i><span>Ads<br><em>£500 a month ad spend</em></span><b>33%</b></div>
+<div><i style="background:var(--c-soc)"></i><span>YouTube and Instagram</span><b>33%</b></div>
+<div><i style="background:var(--c-net)"></i><span>Networking and referral partners</span><b>33%</b></div>
+</div>
+</div>
+<div class="stage">
+<div class="top"><span class="bub">3</span><span class="rev">£20k+</span></div>
+<div class="bar"><i style="width:25%;background:var(--c-ref)"></i><i style="width:25%;background:var(--c-ads)"></i><i style="width:25%;background:var(--c-soc)"></i><i style="width:25%;background:var(--c-seo)"></i></div>
+<div class="mix">
+<div><i style="background:var(--c-ref)"></i><span>Referrals, networking and existing clients</span><b>25%</b></div>
+<div><i style="background:var(--c-ads)"></i><span>Meta ads</span><b>25%</b></div>
+<div><i style="background:var(--c-soc)"></i><span>YouTube and Instagram</span><b>25%</b></div>
+<div><i style="background:var(--c-seo)"></i><span>LinkedIn, SEO and email marketing</span><b>25%</b></div>
+</div>
+</div>
+</div>
+<div class="chlegend">
+<span><i style="background:var(--c-net)"></i>Networking and in person</span>
+<span><i style="background:var(--c-ref)"></i>Referrals</span>
+<span><i style="background:var(--c-soc)"></i>Social media</span>
+<span><i style="background:var(--c-ads)"></i>Paid ads</span>
+<span><i style="background:var(--c-seo)"></i>LinkedIn, SEO and email</span>
+</div>
+</div>
+</section>
+
+<!-- 5. Lessons -->
+<section class="alt" id="lessons">
+<div class="wrap">
+<p class="eyebrow">05 &middot; Key lessons</p>
+<h2>What stood out<br>from start to finish.</h2>
+<div class="lessons">
+<div class="lesson"><span class="n">01</span><div><h3>Surround yourself with entrepreneurs.</h3><q>"You are the sum of the people you spend the most time with."</q></div></div>
+<div class="lesson"><span class="n">02</span><div><h3>Go all in on marketing, and operations becomes the bottleneck within 6 months.</h3><p>Onboarding, servicing, systems. When you really commit to marketing, it only takes around six months for operations to become your biggest problem. Plan for it.</p></div></div>
+<div class="lesson"><span class="n">03</span><div><h3>Hiring the right people is essential, <span class="gold-t">even with AI.</span></h3><p>All AI has shown me is that I need more people, to help manage my own AI agents. I cannot keep up with how much work there now is for me to review.</p></div></div>
+<div class="lesson"><span class="n">04</span><div><h3>Protecting your energy is number 1.</h3></div></div>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">Accountancy Accelerator &middot; Cohort kick-off &middot; 02/12/2026</div></footer>
+
+</body>
+</html>
