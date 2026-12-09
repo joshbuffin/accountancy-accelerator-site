@@ -444,12 +444,37 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 }
 @media (max-width:560px){.prep,.weeks,.principles,.coach{grid-template-columns:1fr}}
 
+.eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.eq-col{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.eq-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.eq-head h3{font-size:19px}
+.tick{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.tick:hover{background:var(--card2)}
+.tick input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border-radius:6px;border:2px solid var(--slate);margin-top:1px;cursor:pointer;display:grid;place-items:center;transition:all .2s}
+.tick input:checked{background:var(--gold);border-color:var(--gold)}
+.tick input:checked::after{content:"";width:10px;height:6px;border-left:2.5px solid #0A0A0A;border-bottom:2.5px solid #0A0A0A;transform:rotate(-45deg) translate(1px,-1px)}
+.tick:has(input:checked){color:var(--ink)}
+.eq-progress{display:flex;align-items:center;gap:16px;margin-top:18px}
+.eq-progress span{font-size:15px;font-weight:600;color:var(--gold-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq-bar{flex:1;height:10px;border-radius:999px;background:var(--card2);overflow:hidden}
+.eq-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .4s}
+.train{display:flex;align-items:stretch;gap:8px}
+.tr{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tr.gold{border-color:var(--gold);background:linear-gradient(180deg,rgba(221,178,115,.14),transparent),var(--paper)}
+.tr b{font-size:20px}.tr span{color:var(--muted);font-size:15px}
+.tr .tr-n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#0A0A0A;font-weight:700;display:grid;place-items:center;font-size:14px}
+.tr-ar{flex:0 0 18px;align-self:center;height:2px;background:var(--gold);position:relative}
+.tr-ar::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left-color:var(--gold)}
+.panel ul.ticks li{color:var(--muted);font-size:16px}.panel ul.ticks li b{color:var(--ink)}
+@media (max-width:900px){.eq-grid{grid-template-columns:1fr 1fr}.train{flex-direction:column}.tr-ar{width:2px;height:16px;flex:0 0 16px}.tr-ar::after{display:none}}
+@media (max-width:560px){.eq-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 
 <nav><div class="wrap"><a class="brand" href="/">ACCOUNTANCY ACCELERATOR</a>
-<div class="navlinks"><a href="#early">Hire early</a><a href="#finding">Finding</a><a href="#who">Who</a><a href="#interviews">Interviews</a><a href="#refs">References</a><a href="#sell">The offer</a><a href="#first">Weeks 1-4</a><a href="#reviews">Reviews</a><a href="#coach">Your job</a><a href="#tree">Team</a><a href="#ai">AI</a></div></div></nav>
+<div class="navlinks"><a href="#early">Hire early</a><a href="#finding">Finding</a><a href="#who">Who</a><a href="#interviews">Interviews</a><a href="#refs">References</a><a href="#sell">The offer</a><a href="#equip">Equipment</a><a href="#first">Weeks 1-4</a><a href="#reviews">Reviews</a><a href="#coach">Your job</a><a href="#tree">Team</a><a href="#ai">AI</a></div></div></nav>
 
 <!-- 0. Hero -->
 <section class="hero">
@@ -466,11 +491,12 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 <a href="#interviews" style="--i:3"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h18v12H11l-5 4v-4H4z"/><path d="M22 12h6v11h-2v4l-5-4h-7v-4"/></svg></span><span class="n">04</span><span class="t">Interviews</span></a>
 <a href="#refs" style="--i:4"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg></span><span class="n">05</span><span class="t">References</span></a>
 <a href="#sell" style="--i:5"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="16" rx="2"/><path d="M4 18h24M16 12v16M16 12c-2-5-9-6-9-2s9 2 9 2zM16 12c2-5 9-6 9-2s-9 2-9 2z"/></svg></span><span class="n">06</span><span class="t">The offer</span></a>
-<a href="#first" style="--i:6"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M11 3v6M21 3v6M10 18h3M15 18h3M20 18h3M10 23h3"/></svg></span><span class="n">07</span><span class="t">Weeks 1 to 4</span></a>
-<a href="#reviews" style="--i:7"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16A10 10 0 1 1 22.5 8.4"/><path d="M23 3v6h-6"/></svg></span><span class="n">08</span><span class="t">Reviews</span></a>
-<a href="#coach" style="--i:8"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 26c1-5 4-8 8-8s7 3 8 8M18 26c.5-4 2.5-6 5-6s4 2 5 6"/></svg></span><span class="n">09</span><span class="t">Your job now</span></a>
-<a href="#tree" style="--i:9"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="23" width="8" height="6" rx="1.5"/><rect x="12" y="23" width="8" height="6" rx="1.5"/><rect x="21" y="23" width="8" height="6" rx="1.5"/><path d="M16 9v6M7 23v-4h18v4M16 15v8"/></svg></span><span class="n">10</span><span class="t">The team we're building</span></a>
-<a href="#ai" style="--i:10"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="18" height="16" rx="4"/><path d="M16 4v5M12 16v1M20 16v1M12 21h8M3 15v4M29 15v4"/></svg></span><span class="n">11</span><span class="t">Hiring faster with AI</span></a>
+<a href="#equip" style="--i:6"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2 26h28"/></svg></span><span class="n">07</span><span class="t">Equipment and training</span></a>
+<a href="#first" style="--i:7"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 12h24M11 3v6M21 3v6M10 18h3M15 18h3M20 18h3M10 23h3"/></svg></span><span class="n">08</span><span class="t">Weeks 1 to 4 and client handover</span></a>
+<a href="#reviews" style="--i:8"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16A10 10 0 1 1 22.5 8.4"/><path d="M23 3v6h-6"/></svg></span><span class="n">09</span><span class="t">Reviews</span></a>
+<a href="#coach" style="--i:9"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 26c1-5 4-8 8-8s7 3 8 8M18 26c.5-4 2.5-6 5-6s4 2 5 6"/></svg></span><span class="n">10</span><span class="t">Your job now</span></a>
+<a href="#tree" style="--i:10"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="23" width="8" height="6" rx="1.5"/><rect x="12" y="23" width="8" height="6" rx="1.5"/><rect x="21" y="23" width="8" height="6" rx="1.5"/><path d="M16 9v6M7 23v-4h18v4M16 15v8"/></svg></span><span class="n">11</span><span class="t">The team we're building</span></a>
+<a href="#ai" style="--i:11"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="18" height="16" rx="4"/><path d="M16 4v5M12 16v1M20 16v1M12 21h8M3 15v4M29 15v4"/></svg></span><span class="n">12</span><span class="t">Hiring faster with AI</span></a>
 </div>
 </div>
 </section>
@@ -677,15 +703,70 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 </div>
 </section>
 
-<!-- 7. Weeks 1-4 -->
-<section class="alt" id="first">
+<!-- 6b. Equipment and training -->
+<section class="alt" id="equip">
 <div class="wrap wide">
-<p class="eyebrow">07 &middot; Their first month</p>
-<h2 class="h2s">Weeks 1 to 4: equipment, training and handing over clients.</h2>
+<p class="eyebrow">07 &middot; Equipment and training</p>
+<h2 class="h2s">Everything ready before day one.</h2>
+<p class="lead sm">Nothing kills a new starter's confidence like spending week one waiting for a laptop and logins. Tick it all off before they start.</p>
+
+<div class="eq-grid">
+<div class="eq-col">
+<div class="eq-head"><span class="pp-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2 26h28"/></svg></span><h3>Hardware</h3></div>
+<label class="tick"><input type="checkbox"><span>Laptop, set up and tested</span></label>
+<label class="tick"><input type="checkbox"><span>Second screen</span></label>
+<label class="tick"><input type="checkbox"><span>Headset with a good microphone</span></label>
+<label class="tick"><input type="checkbox"><span>Webcam: they're on video with clients</span></label>
+<label class="tick"><input type="checkbox"><span>Reliable internet at home</span></label>
+</div>
+<div class="eq-col">
+<div class="eq-head"><span class="pp-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="16" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/></svg></span><h3>Accounts and logins</h3></div>
+<label class="tick"><input type="checkbox"><span>Work email</span></label>
+<label class="tick"><input type="checkbox"><span>Slack, added to the right channels</span></label>
+<label class="tick"><input type="checkbox"><span>Practice software, set as client manager on their clients</span></label>
+<label class="tick"><input type="checkbox"><span>Bookkeeping software logins</span></label>
+<label class="tick"><input type="checkbox"><span>Password manager</span></label>
+</div>
+<div class="eq-col">
+<div class="eq-head"><span class="pp-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h22v15H13l-6 5v-5H5z"/></svg></span><h3>Client communication</h3></div>
+<label class="tick"><input type="checkbox"><span>Business WhatsApp with an out-of-office reply</span></label>
+<label class="tick"><input type="checkbox"><span>Call recording and notes (we use Granola)</span></label>
+<label class="tick"><input type="checkbox"><span>The always-open team call link</span></label>
+<label class="tick"><input type="checkbox"><span>Email signature and calendar booking link</span></label>
+</div>
+<div class="eq-col">
+<div class="eq-head"><span class="pp-i"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h12l6 6v20H8z"/><path d="M20 3v6h6"/></svg></span><h3>Documents</h3></div>
+<label class="tick"><input type="checkbox"><span>Your SOPs</span></label>
+<label class="tick"><input type="checkbox"><span>Working papers template</span></label>
+<label class="tick"><input type="checkbox"><span>Loom training library</span></label>
+<label class="tick"><input type="checkbox"><span>Contract and staff handbook signed</span></label>
+</div>
+</div>
+<div class="eq-progress"><span id="eqCount">0 of 18 ready</span><div class="eq-bar"><i id="eqBar"></i></div></div>
+
+<h3 class="sub-h">How we train</h3>
+<div class="train">
+<div class="tr"><span class="tr-n">1</span><b>Watch</b><span>Loom videos of how we do every job. Block out mornings before they start to film them.</span></div>
+<div class="tr-ar" aria-hidden="true"></div>
+<div class="tr"><span class="tr-n">2</span><b>Do</b><span>Small real tasks from the team: the odd self-assessment or one-off accounts, using our working papers. There's a training video for every tab.</span></div>
+<div class="tr-ar" aria-hidden="true"></div>
+<div class="tr"><span class="tr-n">3</span><b>Shadow</b><span>Sit in on handover and onboarding calls before running their own.</span></div>
+<div class="tr-ar" aria-hidden="true"></div>
+<div class="tr gold"><span class="tr-n">4</span><b>Own</b><span>Their own portfolio, built up a batch at a time, with the team call open for questions.</span></div>
+</div>
+<p class="note-l">Write it down once, film it once. Every hire after the first gets trained in half the time.</p>
+</div>
+</section>
+
+<!-- 7. Weeks 1-4 -->
+<section id="first">
+<div class="wrap wide">
+<p class="eyebrow">08 &middot; Their first month</p>
+<h2 class="h2s">Weeks 1 to 4, and handing over clients.</h2>
 <p class="lead sm">The goal: by the end of their 3-month probation, they are the one point of contact for their clients.</p>
 
 <div class="weeks">
-<div class="wk"><span class="wk-n">Week 1</span><h3>Set up and learn</h3><ul><li><b>Equipment ready on day one:</b> laptop, second screen, a good headset and camera</li><li>Logins to your software, with them set as client manager</li><li>A business WhatsApp with an out-of-office reply</li><li><b>Training:</b> Loom videos of how you do things</li><li>Small tasks from the team: the odd self-assessment or one-off accounts, to learn your processes and working papers</li></ul></div>
+<div class="wk"><span class="wk-n">Week 1</span><h3>Set up and learn</h3><ul><li><b>Equipment and logins</b> all ready: the checklist above</li><li><b>Training:</b> Loom videos, SOPs and working papers</li><li>Meet the team and join the open team call</li><li>Small tasks from the team: the odd self-assessment or one-off accounts, to learn your processes and working papers</li></ul></div>
 <div class="wk"><span class="wk-n">Week 2</span><h3>First clients</h3><ul><li>New clients go straight into <b>their</b> portfolio, so they are the client manager from the start</li><li>Line up your sales so a batch onboards as they start</li><li>Their first <b>handover call</b> with you: who each client is, the background, the scope</li></ul></div>
 <div class="wk"><span class="wk-n">Week 3</span><h3>Introductions</h3><ul><li>They introduce themselves: "Hi, I'm your client manager, I work with Josh"</li><li>A WhatsApp group with you, the client and them. Then you step back</li><li>Onboarding calls and professional clearance</li></ul></div>
 <div class="wk"><span class="wk-n">Week 4</span><h3>First review</h3><ul><li>First monthly probation call</li><li>Still building the portfolio gradually: new clients tend to need extra work in their first 3 months</li><li>Anything you still answer, ask: should this be theirs?</li></ul></div>
@@ -704,16 +785,17 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 <div class="fl gold"><span class="fl-n">5</span><b>Off your plate</b><span>You don't speak to that client again unless they ring for a chat</span></div>
 </div>
 
-<div class="existing">
-<div><span class="tag g">Existing clients</span><h3>Tell them the story, early.</h3><p>Email your clients up to six months before you hire: "Thank you for your support. We're growing and bringing on a client manager. At some point I'll introduce you." Some won't love it, and you might lose one or two. If you communicate well and explain why, most will be fine. It's worth it for the business.</p></div>
-</div>
+<h3 class="sub-h">Handing over your client base</h3>
+<div class="two-up" style="margin-top:0">
+<div class="panel gold-b"><span class="tag g">New clients</span><h3>Straight into their portfolio</h3><p>Rather than shifting a list of clients across on day one, new clients go to them from the start. Line up your sales so a batch onboards as they join, then a few more each month. New clients need extra tidy-up work in their first 3 months, so don't overload them.</p></div>
+<div class="panel"><span class="tag g">Existing clients</span><h3>Gradually, over the year</h3><ul class="ticks"><li><b>Tell them the story early.</b> Email them up to 6 months before you hire: "Thank you for your support. We're growing and bringing on a client manager, and at some point I'll introduce you."</li><li><b>Move them in batches,</b> with a handover call for each batch.</li><li><b>Stay in the background at first</b> (in the WhatsApp group) so it doesn't feel like you've vanished.</li><li><b>Explain why.</b> Some won't love it, and you might lose one or two. That's worth it for the business.</li></ul></div>
 </div>
 </section>
 
 <!-- 8. Reviews -->
-<section id="reviews">
+<section class="alt" id="reviews">
 <div class="wrap wide">
-<p class="eyebrow">08 &middot; Our review process</p>
+<p class="eyebrow">09 &middot; Our review process</p>
 <h2 class="h2s">Monthly during probation, then quarterly.</h2>
 <div class="rv-line">
 <div class="rv-band prob"><span class="label">3-month probation</span>
@@ -730,9 +812,9 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 </section>
 
 <!-- 8b. Your job now -->
-<section class="alt" id="coach">
+<section id="coach">
 <div class="wrap wide">
-<p class="eyebrow">09 &middot; Your job now</p>
+<p class="eyebrow">10 &middot; Your job now</p>
 <h2 class="h2s">Your job is now to get the most out of your team.</h2>
 <p class="lead sm">You stop being the person who does the work and become the person who helps others do their best work.</p>
 <div class="two-up">
@@ -759,9 +841,9 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 </section>
 
 <!-- 9. Team tree -->
-<section id="tree">
+<section class="alt" id="tree">
 <div class="wrap wide">
-<p class="eyebrow">10 &middot; The team we're building</p>
+<p class="eyebrow">11 &middot; The team we're building</p>
 <h2 class="h2s">Lots of client managers. No juniors.</h2>
 <p class="lead sm">The firm grows by adding client managers, each running their own portfolio with AI agents behind them. And there's no fixed ladder: everyone guides their own promotion.</p>
 <div class="tree-wrap">
@@ -791,9 +873,9 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 </section>
 
 <!-- 10. AI -->
-<section class="alt" id="ai">
+<section id="ai">
 <div class="wrap wide">
-<p class="eyebrow">11 &middot; Why we're speeding up hiring</p>
+<p class="eyebrow">12 &middot; Why we're speeding up hiring</p>
 <h2 class="h2s">AI means we need more people, not fewer.</h2>
 <p class="lead sm">Every AI agent produces work, and every piece of work needs a person to check it, own it and send it to the client. I can't keep up with reviewing my own agents' work. More agents means more people to operate them.</p>
 <div class="ai-flow">
@@ -845,5 +927,8 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;heigh
 })();
 </script>
 
+<script>
+(function(){var b=[].slice.call(document.querySelectorAll('#equip .tick input'));function u(){var n=b.filter(function(x){return x.checked}).length;document.getElementById('eqCount').textContent=n+' of '+b.length+' ready';document.getElementById('eqBar').style.width=(n/b.length*100)+'%'}b.forEach(function(x){x.addEventListener('change',u)});u()})();
+</script>
 </body>
 </html>
